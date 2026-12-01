@@ -166,28 +166,44 @@
     "skills": "Spatial Design\nAtmospheric Design\nModel Making\nRemote Collaboration",
     "gallery": [
       {
+        "src": "assets/img/unwinding/unwinding-09.jpg",
+        "subtitle": ""
+      },
+      {
+        "src": "assets/img/unwinding/unwinding-00.jpg",
+        "subtitle": "Exterior"
+      },
+      {
         "src": "assets/img/unwinding/unwinding-01.jpg",
         "subtitle": "Draft Model"
       },
       {
         "src": "assets/img/unwinding/unwinding-02.jpg",
-        "subtitle": "Entrance"
+        "subtitle": "Bamboo Structure"
       },
       {
         "src": "assets/img/unwinding/unwinding-03.jpg",
-        "subtitle": "Bamboo Structure"
-      },
-      {
-        "src": "assets/img/unwinding/unwinding-04.jpg",
-        "subtitle": "Bamboo Structure"
-      },
-      {
-        "src": "assets/img/unwinding/unwinding-05.jpg",
         "subtitle": "Model materials"
       },
       {
-        "src": "assets/img/unwinding/unwinding-06.jpg",
+        "src": "assets/img/unwinding/unwinding-04.jpg",
         "subtitle": "Form Research Model / Double Spiral Layout"
+      },
+      {
+        "src": "assets/img/unwinding/unwinding-05.jpg",
+        "subtitle": "On-Site Composite Render at Tai Kwun in Hong Kong"
+      },
+      {
+        "src": "assets/img/unwinding/unwinding-06.jpg",
+        "subtitle": "Entrance"
+      },
+      {
+        "src": "assets/img/unwinding/unwinding-07.jpg",
+        "subtitle": "Corridor Roof"
+      },
+      {
+        "src": "assets/img/unwinding/unwinding-08.jpg",
+        "subtitle": "Interior"
       }
     ],
     "year": "2026",
@@ -289,7 +305,7 @@
     "title": "Tidal Exposures",
     "meta": "Photographic Experiments",
     "summary": "Tidal Exposures is a series of analogue photographs developed in an experimental, home-made seaweed developer. Its scratches, stripes and softness would traditionally count as errors, but give the photos their characteristic look. Made during a workshop at the “Update” Media Art Festival in Liepāja, Latvia, in September 2025, which in that year had the theme of Baltic ecology under the title of “Blue Shift”.",
-    "context":  "Workshop at the “Update” Media Art Festival 2025.",
+    "context": "Workshop at the “Update” Media Art Festival 2025.",
     "approach": "Ecological Alternative Materials\nLocal Ecologies\nFast paced outdoor Shooting Sessions",
     "outcome": "Photographic experiments, about five rolls of film shot. Small exhibition at RTU Liepāja’s MPLab, staged as a red-lit darkroom.",
     "time": "Sep 2025",
