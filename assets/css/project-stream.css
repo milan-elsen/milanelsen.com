@@ -344,6 +344,15 @@ html.has-project-stream .home-page header.nav {
   .ps.is-phone .ps-stage {
     touch-action: none;
   }
+
+  /* The pinned stream ends a little below the card's peeking top instead of at the screen's
+     bottom edge. iOS Safari paints a flat colour over the toolbar area where a pinned
+     (sticky/fixed) layer reaches the bottom edge; ending above it lets the card show
+     through, blurred, under the toolbar. The card covers everything below anyway. */
+  .ps.is-phone {
+    height: calc(75vh + 2rem);
+    height: calc(100svh - var(--ps-card-peek) + 2rem);
+  }
 }
 
 @supports (height: 1svh) {
