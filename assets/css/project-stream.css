@@ -1,0 +1,355 @@
+/* Home page project stream (see assets/js/project-stream.js).
+   The stream replaces the card list once the script runs; the list stays in the page,
+   visually hidden, for screen readers and as the fallback without JavaScript. */
+
+/* Until the stream has started (see the inline script in index.html's head), the list
+   and its heading keep their place but aren't painted, so they don't flash up on load. */
+html.ps-pending .home-page #projects > .project-grid,
+html.ps-pending .home-page #projects > .project-grid-more,
+html.ps-pending .home-page #projects > .section-head {
+  visibility: hidden;
+}
+
+.home-page #projects.has-stream > .project-grid {
+  position: absolute !important;
+  clip: rect(1px, 1px, 1px, 1px);
+  clip-path: inset(50%);
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden;
+  margin: 0 !important;
+}
+
+.home-page #projects.has-stream > .project-grid-more {
+  display: none !important;
+}
+
+/* The (empty) header band lies over the top of the stream on desktop: let the pointer
+   through to the stream. */
+html.has-project-stream .home-page header.nav {
+  pointer-events: none;
+}
+
+/* "Projects" moves into the stream's bottom-right corner (see .ps-caption). */
+.home-page #projects.has-stream > .section-head {
+  position: absolute !important;
+  clip: rect(1px, 1px, 1px, 1px);
+  clip-path: inset(50%);
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden;
+}
+
+/* Tablets and phones: the section fills its column (which otherwise centres it and would
+   shrink it to the width of its contents). */
+@media (max-width: 1024px) {
+  .home-page #projects.has-stream {
+    width: 100%;
+    justify-self: stretch;
+  }
+}
+
+/* The stream is one window high and stays pinned while the page scrolls. */
+.ps {
+  --ps-w: 300px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  width: 100%;
+}
+
+/* Touch: the section is taller than the window, so scrolling the page past the pinned stream
+   is what moves it (the script turns the scroll into stream movement). */
+.home-page #projects.has-stream--touch {
+  height: 300vh;
+  height: 300svh;
+}
+
+.ps-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 1800px;
+  perspective-origin: 50% 46%;
+  overflow: hidden;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.ps.is-touch .ps-stage { touch-action: pan-y; }
+.ps-stage.is-in-frame { cursor: grab; }
+.ps-stage.is-in-frame.is-held { cursor: grabbing; }
+
+.ps-spin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.ps-tile {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--ps-w);
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  transition: opacity 300ms ease;
+}
+.ps-tile.is-hot { opacity: 1 !important; }
+
+.ps-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2234 / 744;
+  transition: transform 800ms cubic-bezier(.22, .61, .36, 1);
+}
+.ps-tile.is-hot .ps-media { transform: scale(1.04); }
+
+/* Shadow behind the picture only (the centred 1115x744 box), not the caption. */
+.ps-media::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(100% * 559.5 / 2234);
+  width: calc(100% * 1115 / 2234);
+  box-shadow: 0 1px 14px rgba(13, 91, 79, 0.06);
+  transition: box-shadow 800ms cubic-bezier(.22, .61, .36, 1);
+  pointer-events: none;
+}
+.ps-tile.is-hot .ps-media::before { box-shadow: 0 2px 18px rgba(13, 91, 79, 0.4); }
+
+.ps-frames {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Pictures are greyscale at rest and turn to colour on hover. */
+.ps-frames img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  filter: grayscale(1);
+  transition: filter 700ms ease, opacity 0s;
+}
+.ps-frames img:first-child { opacity: 1; }
+.ps-tile.is-hot .ps-frames img { filter: grayscale(0); }
+
+/* Full-card title artwork (2234x744): never cropped. On hover it goes behind the picture. */
+.ps-title {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+.ps-tile.is-hot .ps-title { z-index: 0; }
+
+.ps-meta {
+  margin: 0.55rem 0 0;
+  padding-left: calc(100% * 559 / 2234);   /* same indent as the cards' subtitle */
+  font-family: var(--display-font);
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: clamp(9.5px, 0.8vw, 12px);
+  letter-spacing: 0.018em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.ps-meta .keep-case { text-transform: none; }
+
+/* Edge zones: the cursor here sets the stream's direction and speed. The glow sits outside
+   the stage's clipping and runs on to the window edge (see --ps-gap-* in the script). */
+.ps-edge {
+  position: absolute;
+  left: calc(-1 * var(--ps-gap-left, 0px));
+  right: calc(-1 * var(--ps-gap-right, 0px));
+  height: 22%;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.ps-edge--top { top: 0; background: linear-gradient(to bottom, rgba(13, 91, 79, 0.1), rgba(13, 91, 79, 0)); }
+.ps-edge--bottom { bottom: 0; background: linear-gradient(to top, rgba(13, 91, 79, 0.1), rgba(13, 91, 79, 0)); }
+
+/* Bottom right: "Projects" on the title line, swapped for the hovered project's title and
+   discipline. The project part always holds two lines, so "Projects" never moves.
+   A soft white halo keeps it readable where it sits over a tile. */
+.ps-caption {
+  position: absolute;
+  right: clamp(1rem, 2.4vw, 2.4rem);
+  bottom: clamp(1rem, 2.4vw, 2rem);
+  z-index: 5;
+  margin: 0;
+  display: grid;
+  justify-items: end;
+  align-items: end;
+  text-align: right;
+  pointer-events: none;
+  text-shadow:
+    0 0 2px #fff,
+    0 0 6px #fff,
+    0 0 12px #fff,
+    0 0 20px rgba(255, 255, 255, 0.9);
+}
+.ps-caption > span {
+  grid-area: 1 / 1;
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+.ps-caption-default {
+  /* Same place and type as a project's title line (the discipline goes below it). */
+  align-self: start;
+  font-family: var(--display-font);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(14px, 1.3vw, 19px);
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.ps-caption-project {
+  opacity: 0;
+  transform: translateY(6px);
+  font-family: var(--display-font);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(14px, 1.3vw, 19px);
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.ps-caption.is-on .ps-caption-default { opacity: 0; transform: translateY(-6px); }
+.ps-caption.is-on .ps-caption-project { opacity: 1; transform: none; }
+.ps-caption-project em {
+  display: block;
+  margin-top: 0.2em;
+  font-family: var(--accent-serif);
+  font-weight: 400;
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.9em;
+  color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-media,
+  .ps-media::before,
+  .ps-frames img { transition: none; }
+}
+
+/* Phones (≤600px): the stream fills the screen and stays pinned behind the bio, which is one
+   card (portrait, name teaser and bio) scrolling up over it with the page, its top peeking in
+   at the bottom of the first screen. The page scroll doesn't move the stream; a finger on the
+   stream does (see the script). The stream and the card share one grid cell, so the stream's
+   section is as tall as the card's run and stays pinned for all of it. */
+@media (max-width: 600px) {
+  /* The card peeks in over the bottom quarter of the first screen (its teaser and the top
+     of the portrait), so it reads as something to scroll up. */
+  html.has-project-stream--phone {
+    --ps-card-peek: 25svh;
+  }
+
+  /* The white header band would hide the top of the stream: let it show through. */
+  html.has-project-stream--phone .home-page header.nav {
+    background: transparent;
+  }
+
+  /* The menu button gets the caption's white halo, so it stays readable over the tiles
+     (not while the menu is open). */
+  html.has-project-stream--phone .home-page .header-burger-btn:not(.burger--active) .burger-inner {
+    filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 3px #fff)
+      drop-shadow(0 0 6px #fff) drop-shadow(0 0 10px rgba(255, 255, 255, 0.9));
+  }
+
+
+  /* At the end of the page the card sits as far above the screen's bottom edge as it is in
+     from the sides (the column's 0.7rem gutter). */
+  html.has-project-stream--phone .home-page #content.site {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 0.7rem;
+  }
+
+  html.has-project-stream--phone .home-page #content.site > * {
+    grid-column: 1;
+  }
+
+  .home-page #projects.has-stream.has-stream--phone {
+    grid-row: 1;
+    align-self: stretch;
+    height: auto;
+    position: relative;
+    z-index: 0;
+    border-top: 0;
+  }
+
+  html.has-project-stream--phone .home-page .intro {
+    grid-row: 1;
+    align-self: start;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    box-sizing: border-box;
+    margin: calc(75vh - var(--ps-row-top, 0px)) 0 0;
+    padding: 1.5rem 0 2.4rem;
+    background: #fff;
+    border: 1px solid var(--ink);
+  }
+
+  /* In the card the teaser comes first, the portrait under it. */
+  html.has-project-stream--phone .home-page .intro-name {
+    display: block;
+    order: -1;
+  }
+
+  html.has-project-stream--phone .home-page .intro .intro-teaser {
+    margin-top: 0;
+  }
+
+  /* No divider between the portrait and the bio text inside the card. */
+  html.has-project-stream--phone .home-page .intro-bio {
+    margin-top: 1.5rem;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  html.has-project-stream--phone .home-page .intro-portrait {
+    order: 0;
+    align-self: center;
+    margin-top: 2rem;
+  }
+
+  .ps.is-phone .ps-stage {
+    touch-action: none;
+  }
+}
+
+@supports (height: 1svh) {
+  @media (max-width: 600px) {
+    html.has-project-stream--phone .home-page .intro {
+      margin-top: calc(100svh - var(--ps-card-peek) - var(--ps-row-top, 0px));
+    }
+  }
+}

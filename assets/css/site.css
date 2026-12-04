@@ -2777,12 +2777,13 @@ body.header--menu-open {
     margin: var(--space-3) var(--phone-inset) 0;
     font-family: var(--statement-font);
     font-weight: 700;
-    font-size: 1.75rem;
+    font-size: 1.4167rem; /* 17pt (was 21pt) */
     line-height: 0.92;
     /* No hyphenation and natural word spaces, for an airy justification; the last two
        words are joined by a non-breaking space in index.html so the paragraph never ends
-       on a single word. */
-    letter-spacing: -0.01em;
+       on a single word. Tracked a little tighter (as on desktop) so the justified lines
+       don't open wide word gaps. */
+    letter-spacing: -0.02em;
     color: var(--ink);
     text-align: justify;
     text-align-last: left;
@@ -3970,23 +3971,35 @@ body.home-page.project-overlay-open > :not(.project-overlay-root) {
     white-space: nowrap;
   }
 
+  /* Sized so the whole teaser fits under the portrait in a laptop window (1512×857 and
+     smaller): two points smaller than before and set straight under the portrait. Never
+     hyphenated. */
   .home-page .intro-teaser {
     display: block;
     width: var(--portrait-size);
-    margin: var(--space-3) 0 0;
+    margin: 0;
     font-family: var(--statement-font);
     font-weight: 700;
-    font-size: 1.75rem;
-    line-height: 0.92;
-    letter-spacing: -0.01em;
+    font-size: 1.583rem;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
     color: var(--ink);
     text-align: justify;
     text-align-last: left;
+    -webkit-hyphens: manual;
+    hyphens: manual;
+  }
+
+  /* The g of "Kong." hangs into the line below at this tight line spacing: a little
+     room under that one word pushes only the next line down, by about 2.5px. */
+  .home-page .intro-teaser-kong {
+    display: inline-block;
+    margin-bottom: 0.1em;
   }
 
   /* The name a size up from the sentence it opens. */
   .home-page .intro-teaser-name {
-    font-size: 2.1rem;
+    font-size: 1.9rem;
     text-transform: uppercase;
   }
 }
@@ -4286,4 +4299,154 @@ body.home-page.project-overlay-open > :not(.project-overlay-root) {
     padding-top: 2.4rem;
     border-top: 1px solid var(--rule-hard);
   }
+}
+
+/* Desktop, Dec 2026: the bio column is no longer a green band. It is a white box with a 1px
+   green border whose top edge sits on the line where the portrait and the turned
+   milanelsen.com wordmark start (the portrait sits flush under it). The green footer band
+   stays. Overrides the "frame-inverted" colours above. */
+@media (min-width: 1025px) {
+  body.home-page.frame-inverted::before {
+    background: #fff;
+  }
+
+  body.home-page.frame-inverted::after {
+    background: #fff;
+  }
+
+  .frame-inverted.home-page .nav .brand,
+  .frame-inverted.home-page .intro,
+  .frame-inverted.home-page .intro .display-title,
+  .frame-inverted.home-page .intro-teaser,
+  .frame-inverted.home-page .intro-subhead,
+  .frame-inverted.home-page .intro a {
+    color: var(--ink);
+  }
+
+  .frame-inverted.home-page .intro a:hover,
+  .frame-inverted.home-page .intro a:focus-visible {
+    color: var(--ink-soft);
+  }
+
+  .frame-inverted.home-page .intro {
+    background: #fff;
+    border: 1px solid var(--ink);
+    border-bottom: 0;
+    padding-bottom: 2.4rem;
+  }
+
+  /* No bottom edge: the box's sides run on down to the green footer band. Its length
+     (--intro-tail) is kept up to date in index.html, never past the footer. */
+  .frame-inverted.home-page .intro::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: -1px;
+    right: -1px;
+    height: var(--intro-tail, 0px);
+    border-left: 1px solid var(--ink);
+    border-right: 1px solid var(--ink);
+    background: #fff;
+    pointer-events: none;
+  }
+
+  /* The box draws its own edges: no full-height lines along the side rail or the project
+     column above and below it. */
+  .frame-inverted.home-page .side-rail {
+    border-right: 0;
+  }
+
+  .frame-inverted.home-page #projects::before {
+    display: none;
+  }
+
+  /* The © line at the end of the bio box (body-copy size), as far below "Open for select
+     collaboration." as on phones (72px between the letters). Nothing extra below it: the
+     box ends at the green footer band after its own bottom padding. */
+  .home-page .intro .footer-notice--desktop {
+    margin-top: 4.3125rem;
+    margin-bottom: 0;
+  }
+
+  .home-page #content.site {
+    padding-bottom: 0;
+  }
+}
+
+/* Phones: the bio card ends with the email, Socials and the © line (index.html). Hidden
+   elsewhere. */
+.home-page .intro-card-foot {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  /* "Open for select collaboration.", the email and Socials sit the same distance apart
+     (about 24px between the letters and the button's outline, allowing for each line's own
+     leading); the © line sits three times that below Socials. */
+  .home-page .intro-card-foot {
+    display: grid;
+    justify-items: center;
+    gap: 4.5rem;
+    margin-top: 0.96rem;
+  }
+
+  .home-page .intro .intro-card-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.37rem;
+    margin: 0;
+    text-align: center;
+    text-align-last: center;
+  }
+
+  /* Socials, under the email: the desktop footer's pill button (outlined, bold condensed
+     caps), in green on the white card and a little smaller. */
+  .home-page .intro .intro-card-links a[href^="socials"] {
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    padding: 0.3rem 0.8rem 0.35rem;
+    font-family: var(--display-font);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.02;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .home-page .intro .intro-card-links a[href^="socials"]:active {
+    background: rgba(13, 91, 79, 0.08);
+  }
+
+  .home-page .intro .intro-card-notice {
+    margin: 0;
+    font-size: 0.6667rem; /* 8pt */
+    text-align: center;
+    text-align-last: center;
+  }
+}
+
+/* Project cards (the list the stream replaces, shown when the stream can't run): the same
+   gallery pictures as the stream, placed and cropped like its tiles by inline styles in
+   index.html (left/top/width/height in % of the 2234x744 card, clipped to the centred
+   1115x744 picture box), greyscale at rest and in colour on hover, under the title SVG. */
+.home-page .project-gif-frames {
+  aspect-ratio: 2234 / 744;
+  overflow: hidden;
+}
+
+.home-page .project-gif-frames img,
+.home-page .project-gif-frames img[data-frame="1"] {
+  position: absolute;
+  height: auto;
+  object-fit: fill;
+  filter: grayscale(1);
+  transition: filter 700ms ease;
+}
+
+.home-page .project-media:hover .project-gif-frames img,
+.home-page .project-media:focus-visible .project-gif-frames img {
+  filter: grayscale(0);
 }
