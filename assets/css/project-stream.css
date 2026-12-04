@@ -362,3 +362,32 @@ html.has-project-stream .home-page header.nav {
     }
   }
 }
+
+/* iPhone: a soft blurred edge along the bottom of the screen, under Safari's toolbar and
+   around the home bar, so content scrolling there fades into a blur instead of meeting a
+   hard edge or a flat white band. Only where Apple's engine runs (the -webkit-touch-callout
+   check passes on iOS only, in every iOS browser and from the home screen); other phones
+   keep a plain bottom edge. Purely visual (no pointer events). */
+.ps-bottom-blur {
+  display: none;
+}
+
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 600px) {
+    html.has-project-stream--phone .ps-bottom-blur {
+      display: block;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 6rem;
+      z-index: 30;
+      pointer-events: none;
+      background: linear-gradient(to top, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0));
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      -webkit-mask-image: linear-gradient(to top, #000 35%, transparent);
+      mask-image: linear-gradient(to top, #000 35%, transparent);
+    }
+  }
+}
