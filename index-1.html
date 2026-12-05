@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en" class="home-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Milan Elsen | Portfolio</title>
+  <meta name="description" content="Portfolio of Milan Elsen: interaction, interface, and exhibition design projects.">
+  <link rel="canonical" href="https://milanelsen.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Milan Elsen | Portfolio">
+  <meta property="og:description" content="Portfolio of Milan Elsen: interaction, interface, and exhibition design projects.">
+  <meta property="og:url" content="https://milanelsen.com/">
+  <meta property="og:image" content="https://milanelsen.com/assets/img/portrait.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Milan Elsen | Portfolio">
+  <meta name="twitter:description" content="Portfolio of Milan Elsen: interaction, interface, and exhibition design projects.">
+  <meta name="twitter:image" content="https://milanelsen.com/assets/img/portrait.jpg">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/project-stream.css">
+  <script src="assets/js/project-overlay.js" defer></script>
+  <script src="assets/js/project-stream.js" defer></script>
+  <!-- Keeps the old project list from flashing up before the stream replaces it. If the
+       stream doesn't start (script missing or failing), the list shows once the page is
+       parsed, after the deferred scripts have run. -->
+  <script>
+    document.documentElement.classList.add("ps-pending");
+    document.addEventListener("DOMContentLoaded", function () {
+      document.documentElement.classList.remove("ps-pending");
+    });
+  </script>
+</head>
+<body class="home-page frame-inverted">
+  <header class="nav reveal" aria-label="Primary">
+    <div class="nav-inner site"></div>
+  </header>
+  <div class="header-burger menu-overlay-has-visible-non-navigation-items" data-animation-role="header-element">
+    <button class="header-burger-btn burger" data-test="header-burger" aria-expanded="false">
+      <span class="js-header-burger-open-title visually-hidden">Open Menu</span>
+      <span class="js-header-burger-close-title visually-hidden" hidden>Close Menu</span>
+      <div class="burger-box">
+        <div class="burger-inner header-menu-icon-doubleLineHamburger">
+          <div class="top-bun"></div>
+          <div class="patty"></div>
+          <div class="bottom-bun"></div>
+        </div>
+      </div>
+    </button>
+  </div>
+  <div class="header-menu header-menu--folder-list" data-test="header-menu">
+    <div class="header-menu-bg theme-bg--primary"></div>
+    <div class="header-menu-nav">
+      <nav class="header-menu-nav-list">
+        <div class="header-menu-nav-folder header-menu-nav-folder--active">
+          <div class="header-menu-nav-folder-content">
+            <div class="header-menu-nav-item header-menu-nav-item--brand">
+              <a href="index.html">
+                <div class="header-menu-nav-item-content">milanelsen.com</div>
+              </a>
+            </div>
+            <div class="header-menu-nav-item header-menu-nav-item--spacer"></div>
+            <div class="header-menu-nav-item header-menu-nav-item--nav">
+              <a href="socials/index.html">
+                <div class="header-menu-nav-item-content">Socials</div>
+              </a>
+            </div>
+            <div class="header-menu-nav-item header-menu-nav-item--nav">
+              <a href="imprint/index.html">
+                <div class="header-menu-nav-item-content">Imprint</div>
+              </a>
+            </div>
+            <div class="header-menu-nav-item header-menu-nav-item--nav">
+              <a href="privacy-policy/index.html">
+                <div class="header-menu-nav-item-content">Privacy</div>
+              </a>
+            </div>
+            <div class="header-menu-nav-item header-menu-nav-item--spacer"></div>
+            <div class="header-menu-nav-item header-menu-nav-item--email">
+              <a href="mailto:milan@milanelsen.com">
+                <div class="header-menu-nav-item-content">milan@milanelsen.com</div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <aside class="side-rail" aria-label="Contact and links">
+    <!-- One window-high box the wordmark and links sit in; it stays pinned while the rail
+         scrolls with the page in the green frame (see .side-rail-sticky in site.css). -->
+    <div class="side-rail-sticky">
+      <!-- The wordmark lives in the rail on this page, turned 90° like the rail's type; its
+           hover animations run in a frame turned with it (see brand-wordmark.js). -->
+      <a class="brand side-rail-email" href="index.html"><span class="brand-clip"><span class="brand-seg">milan</span></span><span class="brand-clip"><span class="brand-seg">elsen</span></span><span class="brand-clip"><span class="brand-seg">.com</span></span></a>
+      <div class="side-rail-links">
+        <a href="socials/index.html">Socials</a>
+        <a href="imprint/index.html">Imprint</a>
+        <a href="privacy-policy/index.html">Privacy</a>
+      </div>
+    </div>
+  </aside>
+
+  <main class="site" id="content">
+    <section class="intro reveal reveal-delay-1" aria-labelledby="home-title">
+      <img class="intro-portrait" src="assets/img/portrait.jpg" alt="Portrait of Milan Elsen">
+      <div class="intro-name">
+        <h1 id="home-title" class="display-title">MI<span class="title-kern-fix">L</span>AN ELSEN</h1>
+        <!-- Phones only: name-led teaser in place of the heading above (which stays for screen readers). -->
+        <p class="intro-teaser" aria-hidden="true"><span class="intro-teaser-name">Milan Elsen</span> is a multidisciplinary designer of interactive experiences at KISD and PolyU Hong <span class="intro-teaser-kong">Kong.</span> His work focuses on interaction design for exhibitions and the cultural&nbsp;sector.</p>
+      </div>
+      <div class="intro-bio">
+        <p class="intro-copy">As a multidisciplinary designer in Germany, I am interested in the intersection of creativity and technology, and I have a great passion for fashion, aesthetics, pop culture, and human-machine interactions. I am fascinated by how all these areas converge in design. To this end, I have a solid foundation in app development and UI/UX design, where I have gained practical experience as an independent iOS developer and interface designer.<br>Through my interest in art and philosophy, I have developed a highly conceptual and integrated design approach at Köln International School of Design, where I have been studying since 2023. My focus is on interaction design in the context of exhibition pieces, as well as design in the cultural and exhibition sector. Currently I am on exchange at PolyU School of Design in Hong Kong.</p>
+        <p class="intro-copy intro-copy--collab"><em>Open for select collaboration.</em></p>
+        <p class="intro-copy intro-copy--small footer-notice footer-notice--left footer-notice--desktop">© 2026 milanelsen.com</p>
+        <!-- Phones only: the end of the bio card, with the email, Socials and the © line. -->
+        <div class="intro-card-foot">
+          <p class="intro-copy intro-card-links"><a href="mailto:milan@milanelsen.com">milan@milanelsen.com</a><a href="socials/index.html">Socials</a></p>
+          <p class="intro-copy intro-copy--small intro-card-notice">© 2026 Milan Elsen</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" aria-label="Projects">
+      <div class="section-head reveal reveal-delay-2">
+        <p>Projects</p>
+      </div>
+      
+      <div class="project-grid is-collapsed">
+        <!-- Cards: the same gallery pictures as the stream (project-stream.js), placed and cropped by
+             inline styles like its tiles (see the project card rules at the end of site.css), with
+             the title SVG (frames/<project>/<project>-title.svg) laid over them. The stream reads the
+             cards' order and which are commented out; it replaces this list when it runs. -->
+        <div
+          class="project-card reveal"
+          data-project-id="control-performance-trust-installation"
+        >
+          <div class="project-media project-link" aria-hidden="true">
+            <div class="project-gif-frames" data-frame-count="5">
+              <img class="project-gif" data-frame="1" src="assets/img/control-installation/control-installation-01.jpg" alt="Preview of Control, Performance &amp; Trust installation" style="left:22.688%;top:-6%;width:54.987%;height:106%;clip-path:inset(5.66% 4.946% 0% 4.286%)">
+              <img data-frame="2" src="assets/img/control-installation/control-installation-03.jpg" alt="" style="left:25.013%;top:0%;width:49.975%;height:100%;clip-path:inset(0% 0.064% 0% 0.064%)">
+              <img data-frame="3" src="assets/img/control-installation/control-installation-04.jpg" alt="" style="left:25.035%;top:0%;width:49.93%;height:100%;clip-path:inset(0% 0.02% 0% 0.02%)">
+              <img data-frame="4" src="assets/img/control-installation/control-installation-05.jpg" alt="" style="left:25.022%;top:0%;width:49.955%;height:100%;clip-path:inset(0% 0.045% 0% 0.045%)">
+              <img data-frame="5" src="assets/img/control-installation/control-installation-06.jpg" alt="" style="left:25.013%;top:0%;width:49.975%;height:100%;clip-path:inset(0% 0.064% 0% 0.064%)">
+            </div>
+            <img class="project-title-overlay" src="assets/frames/control-performance-trust-installation/control-performance-trust-installation-title.svg" alt="">
+          </div>
+          <p class="project-meta">Interaction Design, Media Art</p>
+          <p>Interactive Video Installation</p>
+        </div>
+
+        <div
+          class="project-card reveal"
+          data-project-id="control-performance-trust-publication"
+        >
+          <div class="project-media project-link" aria-hidden="true">
+            <div class="project-gif-frames" data-frame-count="3">
+              <img class="project-gif" data-frame="1" src="assets/img/control-publication/control-publication-01.jpg" alt="Preview of Control, Performance &amp; Trust in Surveillance Society publication" style="left:25.013%;top:0%;width:49.975%;height:100%;clip-path:inset(0% 0.064% 0% 0.064%)">
+              <img data-frame="2" src="assets/img/control-publication/control-publication-02.jpg" alt="" style="left:25.045%;top:-17.03%;width:49.91%;height:134.059%;clip-path:inset(12.703% 0% 12.703% 0%)">
+              <img data-frame="3" src="assets/img/control-publication/control-publication-03.jpg" alt="" style="left:25.045%;top:-22.357%;width:49.91%;height:144.714%;clip-path:inset(15.449% 0% 15.449% 0%)">
+            </div>
+            <img class="project-title-overlay" src="assets/frames/control-performance-trust-publication/control-performance-trust-publication-title.svg" alt="">
+          </div>
+          <p class="project-meta">Design Research, Surveillance Studies</p>
+          <p>Theoretical Essay, Publication</p>
+        </div>
+
+        <div
+          class="project-card project-card--right reveal"
+          data-project-id="quantum-abacus"
+        >
+          <div class="project-media project-link" aria-hidden="true">
+            <div class="project-gif-frames" data-frame-count="6">
+              <img class="project-gif" data-frame="1" src="assets/img/quantum-abacus/quantum-abacus-03.jpg" alt="Preview of Quantum Abacus" style="left:20.397%;top:0%;width:59.206%;height:100%;clip-path:inset(0% 7.85% 0% 7.85%)">
+              <img data-frame="2" src="assets/img/quantum-abacus/quantum-abacus-02.jpg" alt="" style="left:20.397%;top:0%;width:59.206%;height:100%;clip-path:inset(0% 7.85% 0% 7.85%)">
+              <img data-frame="3" src="assets/img/quantum-abacus/quantum-abacus-01.jpg" alt="" style="left:25.045%;top:-6.825%;width:68.087%;height:115%;clip-path:inset(5.935% 26.696% 7.109% 0%)">
+              <img data-frame="4" src="assets/img/quantum-abacus/quantum-abacus-08.jpg" alt="" style="left:25.013%;top:0%;width:49.975%;height:100%;clip-path:inset(0% 0.064% 0% 0.064%)">
+              <img data-frame="5" src="assets/img/quantum-abacus/quantum-abacus-07.jpg" alt="" style="left:25.013%;top:0%;width:49.975%;height:100%;clip-path:inset(0% 0.064% 0% 0.064%)">
+              <img data-frame="6" src="assets/img/quantum-abacus/quantum-abacus-06.jpg" alt="" style="left:25.013%;top:0%;width:49.975%;height:100%;clip-path:inset(0% 0.064% 0% 0.064%)">
+            </div>
+            <img class="project-title-overlay" src="assets/frames/quantum-abacus/quantum-abacus-title.svg" alt="">
+          </div>
+          <p class="project-meta">Interaction Design, Science Communication</p>
+          <p>Interactive Exhibit, Concept + Prototype</p>
+        </div>
+
+        <div
+          class="project-card reveal"
+          data-project-id="unwinding"
+        >
+          <div class="project-media project-link" aria-hidden="true">
+            <div class="project-gif-frames" data-frame-count="5">
+              <img class="project-gif" data-frame="1" src="assets/img/unwinding/unwinding-09.jpg" alt="Preview of Unwinding pavilion concept" style="left:25.045%;top:-21.641%;width:49.91%;height:121.641%;clip-path:inset(17.791% 0% 0% 0%)">
+              <img data-frame="2" src="assets/img/unwinding/unwinding-01.jpg" alt="" style="left:25.042%;top:0%;width:49.916%;height:100%;clip-path:inset(0% 0.006% 0% 0.006%)">
+              <img data-frame="3" src="assets/img/unwinding/unwinding-02.jpg" alt="" style="left:25.042%;top:0%;width:49.916%;height:100%;clip-path:inset(0% 0.006% 0% 0.006%);transform:scaleX(-1)">
+              <img data-frame="4" src="assets/img/unwinding/unwinding-07.jpg" alt="" style="left:25.022%;top:0%;width:49.955%;height:100%;clip-path:inset(0% 0.045% 0% 0.045%)">
+              <img data-frame="5" src="assets/img/unwinding/unwinding-08.jpg" alt="" style="left:25.022%;top:0%;width:49.955%;height:100%;clip-path:inset(0% 0.045% 0% 0.045%)">
+            </div>
+            <img class="project-title-overlay" src="assets/frames/unwinding/unwinding-title.svg" alt="">
+          </div>
+          <p class="project-meta">Exhibition Design, Pavilion Concept</p>
+          <p>Design Proposal, Scale Model</p>
+        </div>
+
+        <div
+          class="project-card reveal"
+          data-project-id="tidal-exposures"
+        >
+          <div class="project-media project-link" aria-hidden="true">
+            <div class="project-gif-frames" data-frame-count="4">
+              <img class="project-gif" data-frame="1" src="assets/img/tidal-exposures/tidal-exposures-01.jpg" alt="Preview of Tidal Exposures" style="left:25.013%;top:0%;width:49.975%;height:100%;clip-path:inset(0% 0.064% 0% 0.064%)">
+              <img data-frame="2" src="assets/img/tidal-exposures/tidal-exposures-03.jpg" alt="" style="left:25.013%;top:0%;width:49.975%;height:100%;clip-path:inset(0% 0.064% 0% 0.064%)">
+              <img data-frame="3" src="assets/img/tidal-exposures/tidal-exposures-05.jpg" alt="" style="left:24.596%;top:0%;width:50.809%;height:100%;clip-path:inset(0% 0.884% 0% 0.884%)">
+              <img data-frame="4" src="assets/img/tidal-exposures/tidal-exposures-04.jpg" alt="" style="left:24.323%;top:0%;width:51.113%;height:100%;clip-path:inset(0% 0.941% 0% 1.412%)">
+            </div>
+            <img class="project-title-overlay" src="assets/frames/tidal-exposures/tidal-exposures-title.svg" alt="">
+          </div>
+          <p class="project-meta">Photographic Experiments</p>
+          <p>Analogue Photographs, Exhibition</p>
+        </div>
+
+        <div
+          class="project-card reveal"
+          data-project-id="typecase"
+        >
+          <div class="project-media project-link" aria-hidden="true">
+            <div class="project-gif-frames" data-frame-count="4">
+              <img class="project-gif" data-frame="1" src="assets/img/typecase/typecase-01.jpg" alt="Preview of Typecase" style="left:25.045%;top:-7.371%;width:49.91%;height:115.42%;clip-path:inset(6.386% 0% 6.974% 0%)">
+              <img data-frame="2" src="assets/img/typecase/typecase-02.jpg" alt="" style="left:25.045%;top:-7.371%;width:49.91%;height:115.42%;clip-path:inset(6.386% 0% 6.974% 0%)">
+              <img data-frame="3" src="assets/img/typecase/typecase-03.jpg" alt="" style="left:25.045%;top:-7.371%;width:49.91%;height:115.42%;clip-path:inset(6.386% 0% 6.974% 0%)">
+              <img data-frame="4" src="assets/img/typecase/typecase-04.jpg" alt="" style="left:25.045%;top:-7.371%;width:49.91%;height:115.42%;clip-path:inset(6.386% 0% 6.974% 0%)">
+            </div>
+            <img class="project-title-overlay" src="assets/frames/typecase/typecase-title.svg" alt="">
+          </div>
+          <p class="project-meta">Interface Design, <span class="keep-case">macOS</span> Development</p>
+          <p><span class="keep-case">macOS</span> App</p>
+        </div>
+
+        <!-- Hidden until it has pictures: remove this comment wrapper to show it again.
+        <div
+          class="project-card reveal"
+          data-project-id="aix-antiqua"
+        >
+          <div class="project-media project-link" aria-hidden="true">
+            <div class="project-gif-frames" data-frame-count="1">
+              <img class="project-gif" data-frame="1" src="assets/frames/aix-antiqua/frame-01.webp" alt="Preview of Aix Antiqua">
+            </div>
+          </div>
+          <p class="project-meta">Type Design</p>
+          <p>Variable Serif Font</p>
+        </div>
+        -->
+
+        <div
+          class="project-card reveal"
+          data-project-id="un-identikit"
+        >
+          <div class="project-media project-link" aria-hidden="true">
+            <div class="project-gif-frames" data-frame-count="4">
+              <img class="project-gif" data-frame="1" src="assets/img/un-identikit/un-identikit-01.jpg" alt="Preview of Un-Identikit" style="left:25.045%;top:-17.434%;width:49.91%;height:117.434%;clip-path:inset(14.846% 0% 0% 0%)">
+              <img data-frame="2" src="assets/frames/un-identikit/Un-Identikit_mask_1.jpg" alt="" style="left:0%;top:0%;width:100%;height:100%;clip-path:inset(0% 25.045% 0% 25.045%)">
+              <img data-frame="3" src="assets/frames/un-identikit/Un-Identikit_mask_2.jpg" alt="" style="left:0%;top:0%;width:100%;height:100%;clip-path:inset(0% 25.045% 0% 25.045%)">
+              <img data-frame="4" src="assets/frames/un-identikit/Un-Identikit_mask_3.jpg" alt="" style="left:0%;top:0%;width:100%;height:100%;clip-path:inset(0% 25.045% 0% 25.045%)">
+            </div>
+            <img class="project-title-overlay" src="assets/frames/un-identikit/un-identikit-title.svg" alt="">
+          </div>
+          <p class="project-meta">Speculative Design, Fashion, Storytelling</p>
+          <p>Concept + Prototype</p>
+        </div>
+
+        <div
+          class="project-card reveal"
+          data-project-id="happy-new-music-visuals"
+        >
+          <div class="project-media project-link" aria-hidden="true">
+            <div class="project-gif-frames" data-frame-count="5">
+              <img class="project-gif" data-frame="1" src="assets/img/happy-new-music-visuals/happy-new-music-visuals-01.jpg" alt="Preview of Happy New Music Visuals" style="left:25.013%;top:0%;width:49.975%;height:100%;clip-path:inset(0% 0.064% 0% 0.064%)">
+              <img data-frame="2" src="assets/img/happy-new-music-visuals/happy-new-music-visuals-07.webp" alt="" style="left:24.822%;top:0%;width:59.206%;height:100%;clip-path:inset(0% 15.324% 0% 0.377%)">
+              <img data-frame="3" src="assets/img/happy-new-music-visuals/happy-new-music-visuals-03.jpg" alt="" style="left:25.013%;top:0%;width:49.975%;height:100%;clip-path:inset(0% 0.064% 0% 0.064%)">
+              <img data-frame="4" src="assets/img/happy-new-music-visuals/happy-new-music-visuals-09.webp" alt="" style="left:20.397%;top:0%;width:59.206%;height:100%;clip-path:inset(0% 7.85% 0% 7.85%)">
+              <img data-frame="5" src="assets/img/happy-new-music-visuals/happy-new-music-visuals-06.jpg" alt="" style="left:25.045%;top:-0.023%;width:49.91%;height:100.045%;clip-path:inset(0.023% 0% 0.023% 0%)">
+            </div>
+            <img class="project-title-overlay" src="assets/frames/happy-new-music-visuals/happy-new-music-visuals-title.svg" alt="">
+          </div>
+          <p class="project-meta">Motion</p>
+          <p>Live Audio-Visual Performance</p>
+        </div>
+
+        <div
+          class="project-card project-card--right reveal is-archived"
+          data-project-id="happy-birthday-widget"
+        >
+          <div class="project-media project-link" aria-hidden="true">
+            <div class="project-gif-frames" data-frame-count="3">
+              <img class="project-gif" data-frame="1" src="assets/frames/happy-birthday-widget/frame1.jpg" alt="Preview of Happy Birthday Widget" style="left:0%;top:0%;width:100%;height:100%;clip-path:inset(0% 25.045% 0% 25.045%)">
+              <img data-frame="2" src="assets/frames/happy-birthday-widget/frame2.jpg" alt="" style="left:0%;top:0%;width:100%;height:100%;clip-path:inset(0% 25.045% 0% 25.045%)">
+              <img data-frame="3" src="assets/frames/happy-birthday-widget/frame3.jpg" alt="" style="left:0%;top:0%;width:100%;height:100%;clip-path:inset(0% 25.045% 0% 25.045%)">
+            </div>
+            <img class="project-title-overlay" src="assets/frames/happy-birthday-widget/happy-birthday-widget-title.svg" alt="">
+          </div>
+          <p class="project-meta"><span class="keep-case">iOS</span> App, Earlier Work</p>
+          <p>iOS App, marketing assets digital &amp; print, website, social media ads</p>
+        </div>
+
+        <!-- Hidden for now: remove this comment wrapper to show it again.
+        <div
+          class="project-card reveal is-archived"
+          data-project-id="zeichenmeister"
+        >
+          <div class="project-media project-link" aria-hidden="true">
+            <div class="project-gif-frames" data-frame-count="3">
+              <img class="project-gif" data-frame="1" src="assets/frames/zeichenmeister/frame-01.webp" alt="Preview of ZeichenMeister">
+              <img data-frame="2" src="assets/frames/zeichenmeister/frame-02.webp" alt="">
+              <img data-frame="3" src="assets/frames/zeichenmeister/frame-03.webp" alt="">
+            </div>
+          </div>
+          <p class="project-meta">Interface Design, Earlier Work</p>
+          <p>iOS App prototype</p>
+        </div>
+        -->
+      </div>
+      <!-- Phones only: the grid starts with four cards; this toggles the rest. -->
+      <button class="project-grid-more" type="button" aria-controls="projects">Show more</button>
+    </section>
+
+  </main>
+
+  <footer class="footer footer--full reveal reveal-delay-2">
+    <div class="site footer-shell">
+      <div class="footer-copy">
+        <p class="footer-email"><a href="mailto:milan@milanelsen.com">milan@milanelsen.com</a></p>
+      </div>
+      <div class="footer-links">
+        <a href="socials/index.html">Socials</a>
+        <a href="imprint/index.html">Imprint</a>
+        <a href="privacy-policy/index.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="project-overlay-mount" class="project-overlay-root" hidden></div>
+
+  <script>
+    (function () {
+      function clamp(value, min, max) {
+        return Math.min(max, Math.max(min, value));
+      }
+
+      function handleResize() {
+        padIntroTop();
+        alignRailEmail();
+        syncMediaWidths();
+      }
+
+      function alignRailEmail() {
+        var sideRail = document.querySelector(".side-rail");
+        var email = document.querySelector(".side-rail-email");
+        var links = document.querySelector(".side-rail-links");
+        if (!sideRail || !email || !links) {
+          return;
+        }
+
+        if (window.innerWidth < 981) {
+          email.style.top = "";
+          return;
+        }
+
+        // The wordmark is turned 90° and centred on its top, so its turned box runs half its
+        // length either side: put its upper end level with the top edge of the bio box (as
+        // laid out at the top of the page; the rail's box stays pinned from there).
+        var portrait = document.querySelector(".intro");
+        if (!portrait || !portrait.offsetWidth) {
+          email.style.top = "44%";
+          return;
+        }
+        var portraitTop = portrait.getBoundingClientRect().top + window.scrollY;
+        var railTop = window.getComputedStyle(sideRail).position === "fixed"
+          ? 0
+          : sideRail.getBoundingClientRect().top + window.scrollY;
+        email.style.top = (portraitTop - railTop + email.offsetWidth / 2) + "px";
+      }
+
+      // Desktop: the bio sits in a bordered box; the portrait's gap to the box's top edge
+      // matches its gaps to the left and right edges.
+      function padIntroTop() {
+        var intro = document.querySelector(".intro");
+        var portrait = document.querySelector(".intro-portrait");
+        if (!intro || !portrait) {
+          return;
+        }
+        if (window.innerWidth < 1025) {
+          intro.style.paddingTop = "";
+          return;
+        }
+        var introBox = intro.getBoundingClientRect();
+        var border = parseFloat(getComputedStyle(intro).borderLeftWidth) || 0;
+        var side = portrait.getBoundingClientRect().left - introBox.left - border;
+        intro.style.paddingTop = Math.max(0, Math.round(side)) + "px";
+        extendIntroToFooter();
+      }
+
+      // Desktop: the bio box has no bottom edge; its sides run on down to the green footer
+      // band. The box scrolls on its own (sticky), so the length is updated while scrolling.
+      // Never longer than the gap to the footer, so the page doesn't grow.
+      function extendIntroToFooter() {
+        var intro = document.querySelector(".intro");
+        var footer = document.querySelector(".footer");
+        if (!intro || !footer) {
+          return;
+        }
+        if (window.innerWidth < 1025) {
+          intro.style.removeProperty("--intro-tail");
+          return;
+        }
+        var gap = footer.getBoundingClientRect().top - intro.getBoundingClientRect().bottom;
+        intro.style.setProperty("--intro-tail", Math.max(0, Math.ceil(gap)) + "px");
+      }
+
+      var introTailRaf = 0;
+      window.addEventListener("scroll", function () {
+        if (introTailRaf) {
+          return;
+        }
+        introTailRaf = window.requestAnimationFrame(function () {
+          introTailRaf = 0;
+          extendIntroToFooter();
+        });
+      }, { passive: true });
+
+      function setupProjectGifs() {
+        var frameStacks = Array.prototype.slice.call(document.querySelectorAll(".project-gif-frames"));
+        var stackState = new WeakMap();
+        var autoplayEnabled = false;
+        var autoplayQuery = window.matchMedia ? window.matchMedia("(hover: none), (pointer: coarse)") : null;
+
+        function isAutoplayPreferred() {
+          if (window.innerWidth <= 600) {
+            return true;
+          }
+          return !!(autoplayQuery && autoplayQuery.matches);
+        }
+
+        function getIntroDurationMs(stack) {
+          var count = parseInt(stack.getAttribute("data-frame-count") || "0", 10);
+          if (!count || count < 1) {
+            return 640;
+          }
+          // First pass: frame 1 flashes almost instantly (40ms), remaining frames keep the normal 300ms pace.
+          return 40 + Math.max(count - 1, 0) * 300;
+        }
+
+        function getLoopDurationMs(stack) {
+          var count = parseInt(stack.getAttribute("data-frame-count") || "0", 10);
+          if (!count || count < 1) {
+            return 1400;
+          }
+          // Every pass after the first: frame 1 holds 1.5s as a poster frame, each following frame holds 0.3s.
+          return 1500 + Math.max(count - 1, 0) * 300;
+        }
+
+        function getState(stack) {
+          var state = stackState.get(stack);
+          if (!state) {
+            state = { fallbackTimer: 0, autoTimer: 0, stopRequested: false, onIdle: null };
+            stackState.set(stack, state);
+          }
+          return state;
+        }
+
+        function clearFallbackTimer(state) {
+          if (state.fallbackTimer) {
+            window.clearTimeout(state.fallbackTimer);
+            state.fallbackTimer = 0;
+          }
+        }
+
+        function goIdle(stack, state) {
+          clearFallbackTimer(state);
+          state.stopRequested = false;
+          stack.classList.remove("is-playing");
+          stack.removeAttribute("data-phase");
+          var callback = state.onIdle;
+          state.onIdle = null;
+          if (typeof callback === "function") {
+            callback();
+          }
+        }
+
+        function playStack(stack) {
+          if (!stack || document.body.classList.contains("project-overlay-open")) {
+            return;
+          }
+          var state = getState(stack);
+          clearFallbackTimer(state);
+          state.stopRequested = false;
+          if (!stack.classList.contains("is-playing")) {
+            // Fresh start: always begin with the fast, equal-timed intro pass.
+            stack.setAttribute("data-phase", "intro");
+            stack.classList.add("is-playing");
+          }
+        }
+
+        function requestStopAtNaturalEnd(stack, callback) {
+          if (!stack) {
+            return;
+          }
+          var state = getState(stack);
+          if (!stack.classList.contains("is-playing")) {
+            if (typeof callback === "function") {
+              callback();
+            }
+            return;
+          }
+          state.stopRequested = true;
+          state.onIdle = callback || null;
+          clearFallbackTimer(state);
+          var phase = stack.getAttribute("data-phase");
+          var fallbackMs = phase === "loop" ? getLoopDurationMs(stack) : getIntroDurationMs(stack);
+          state.fallbackTimer = window.setTimeout(function () {
+            state.fallbackTimer = 0;
+            goIdle(stack, state);
+          }, fallbackMs + 200);
+        }
+
+        function stopStackImmediately(stack) {
+          if (!stack) {
+            return;
+          }
+          var state = getState(stack);
+          if (state.autoTimer) {
+            window.clearTimeout(state.autoTimer);
+            state.autoTimer = 0;
+          }
+          state.onIdle = null;
+          goIdle(stack, state);
+        }
+
+        function stopAllAutoplay() {
+          frameStacks.forEach(function (stack) {
+            stopStackImmediately(stack);
+          });
+        }
+
+        function scheduleAutoplaySweep() {
+          frameStacks.forEach(function (stack, index) {
+            window.setTimeout(function () {
+              startAutoplayCycle(stack);
+            }, index * 3000);
+          });
+        }
+
+        function startAutoplayCycle(stack) {
+          if (!autoplayEnabled || !stack || document.body.classList.contains("project-overlay-open") || document.hidden) {
+            return;
+          }
+          playStack(stack);
+          requestStopAtNaturalEnd(stack, function () {
+            if (!autoplayEnabled || document.body.classList.contains("project-overlay-open") || document.hidden) {
+              return;
+            }
+            var state = getState(stack);
+            state.autoTimer = window.setTimeout(function () {
+              state.autoTimer = 0;
+              startAutoplayCycle(stack);
+            }, 6000);
+          });
+        }
+
+        function applyGifPlaybackMode() {
+          var shouldAutoplay = isAutoplayPreferred();
+          if (shouldAutoplay === autoplayEnabled) {
+            return;
+          }
+          autoplayEnabled = shouldAutoplay;
+          stopAllAutoplay();
+          if (autoplayEnabled) {
+            scheduleAutoplaySweep();
+          }
+        }
+
+        frameStacks.forEach(function (stack) {
+          stackState.set(stack, { fallbackTimer: 0, autoTimer: 0, stopRequested: false, onIdle: null });
+
+          // These bubble up once per frame <img>; only react on the first to arrive for a given moment.
+          stack.addEventListener("animationend", function () {
+            if (stack.getAttribute("data-phase") !== "intro") {
+              return;
+            }
+            var state = getState(stack);
+            clearFallbackTimer(state);
+            if (state.stopRequested) {
+              goIdle(stack, state);
+            } else {
+              stack.setAttribute("data-phase", "loop");
+            }
+          });
+
+          stack.addEventListener("animationiteration", function () {
+            if (stack.getAttribute("data-phase") !== "loop") {
+              return;
+            }
+            var state = getState(stack);
+            if (state.stopRequested) {
+              clearFallbackTimer(state);
+              goIdle(stack, state);
+            }
+          });
+
+          stack.addEventListener("pointerenter", function () { playStack(stack); });
+          stack.addEventListener("pointermove", function () { playStack(stack); });
+          stack.addEventListener("pointerleave", function () { requestStopAtNaturalEnd(stack); });
+          stack.addEventListener("pointercancel", function () { stopStackImmediately(stack); });
+          stack.addEventListener("mouseenter", function () { playStack(stack); });
+          stack.addEventListener("mousemove", function () { playStack(stack); });
+          stack.addEventListener("mouseleave", function () { requestStopAtNaturalEnd(stack); });
+        });
+
+        if (autoplayQuery && typeof autoplayQuery.addEventListener === "function") {
+          autoplayQuery.addEventListener("change", applyGifPlaybackMode);
+        }
+
+        window.addEventListener("resize", applyGifPlaybackMode);
+        window.addEventListener("orientationchange", applyGifPlaybackMode);
+
+        document.addEventListener("project-overlay:open", function () {
+          stopAllAutoplay();
+        });
+
+        document.addEventListener("project-overlay:close", function () {
+          if (autoplayEnabled) {
+            scheduleAutoplaySweep();
+          }
+        });
+
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden) {
+            stopAllAutoplay();
+          } else if (autoplayEnabled) {
+            scheduleAutoplaySweep();
+          }
+        });
+
+        applyGifPlaybackMode();
+      }
+
+      function syncMediaWidths() {
+        var cards = document.querySelectorAll(".project-card");
+        cards.forEach(function (card) {
+          card.style.setProperty("--media-w", "100%");
+        });
+      }
+
+      function syncTextWidth(target, shouldSync) {
+        var portrait = document.querySelector(".intro-portrait");
+        if (!portrait || !target) {
+          return;
+        }
+
+        function measureTextWidth() {
+          var range = document.createRange();
+          range.selectNodeContents(target);
+          return range.getBoundingClientRect().width;
+        }
+
+        function apply() {
+          // Reset to the CSS-cascade font-size so each breakpoint's own base size is the starting point.
+          target.style.fontSize = "";
+          if (typeof shouldSync === "function" && !shouldSync()) {
+            return;
+          }
+          var targetWidth = portrait.getBoundingClientRect().width;
+          if (!targetWidth) {
+            return;
+          }
+          var baseFontSize = parseFloat(getComputedStyle(target).fontSize);
+          var baseWidth = measureTextWidth();
+          if (!baseFontSize || !baseWidth) {
+            return;
+          }
+          var fontSize = baseFontSize * (targetWidth / baseWidth);
+          target.style.fontSize = fontSize + "px";
+          // One correction pass for sub-pixel/hinting drift at the new size.
+          var correctedWidth = measureTextWidth();
+          if (correctedWidth) {
+            target.style.fontSize = (fontSize * (targetWidth / correctedWidth)) + "px";
+          }
+        }
+
+        var scheduled = false;
+        function scheduleApply() {
+          if (scheduled) {
+            return;
+          }
+          scheduled = true;
+          window.requestAnimationFrame(function () {
+            scheduled = false;
+            apply();
+          });
+        }
+
+        if (window.ResizeObserver) {
+          new ResizeObserver(scheduleApply).observe(portrait);
+        } else {
+          window.addEventListener("resize", scheduleApply);
+        }
+
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(scheduleApply);
+        }
+
+        if (portrait.complete) {
+          scheduleApply();
+        } else {
+          portrait.addEventListener("load", scheduleApply, { once: true });
+        }
+      }
+
+      function pinBurgerToViewport() {
+        var burgerWrap = document.querySelector(".header-burger");
+        if (!burgerWrap) {
+          return;
+        }
+
+        var vv = window.visualViewport;
+        var rafId = 0;
+
+        function updateBurgerPosition() {
+          var topBaseRem = 0.8;
+          var rightBaseRem = 1.25;
+          var offsetTop = vv ? vv.offsetTop : 0;
+          var offsetLeft = vv ? vv.offsetLeft : 0;
+          burgerWrap.style.top = "calc(" + topBaseRem + "rem + " + offsetTop + "px)";
+          burgerWrap.style.right = "calc(" + rightBaseRem + "rem - " + offsetLeft + "px)";
+        }
+
+        function startTracking() {
+          if (rafId) {
+            return;
+          }
+
+          function tick() {
+            updateBurgerPosition();
+            rafId = window.requestAnimationFrame(tick);
+          }
+
+          rafId = window.requestAnimationFrame(tick);
+        }
+
+        function stopTracking() {
+          if (!rafId) {
+            return;
+          }
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+
+        function applyTracking() {
+          if (window.innerWidth <= 600) {
+            startTracking();
+          } else {
+            stopTracking();
+            updateBurgerPosition();
+          }
+        }
+
+        updateBurgerPosition();
+        window.addEventListener("scroll", updateBurgerPosition, { passive: true });
+        window.addEventListener("resize", applyTracking);
+        window.addEventListener("orientationchange", applyTracking);
+
+        if (vv) {
+          vv.addEventListener("scroll", updateBurgerPosition);
+          vv.addEventListener("resize", applyTracking);
+        }
+
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden) {
+            stopTracking();
+          } else {
+            applyTracking();
+          }
+        });
+
+        applyTracking();
+      }
+
+      // What Safari's overscroll bounce needs (see site.css): where the project section
+      // starts, and which end of the page it would show.
+      function trackOverscroll() {
+        var root = document.documentElement;
+        function update() {
+          root.classList.toggle("is-past-middle", window.scrollY > (root.scrollHeight - window.innerHeight) / 2);
+        }
+        function measure() {
+          var projects = document.getElementById("projects");
+          root.style.setProperty("--projects-left", projects.getBoundingClientRect().left + "px");
+          update();
+        }
+        window.addEventListener("scroll", update, { passive: true });
+        window.addEventListener("resize", measure);
+        measure();
+      }
+
+      function pinSideRailToViewport() {
+        var rail = document.querySelector(".side-rail");
+        if (!rail) {
+          return;
+        }
+
+        var vv = window.visualViewport;
+        var rafId = 0;
+
+        function updateRailPosition() {
+          var offsetTop = vv ? vv.offsetTop : 0;
+          var offsetLeft = vv ? vv.offsetLeft : 0;
+          var viewportHeight = vv ? vv.height : window.innerHeight;
+
+          rail.style.top = offsetTop + "px";
+          rail.style.right = (-offsetLeft) + "px";
+          rail.style.height = viewportHeight + "px";
+        }
+
+        function startTracking() {
+          if (rafId) {
+            return;
+          }
+
+          function tick() {
+            updateRailPosition();
+            rafId = window.requestAnimationFrame(tick);
+          }
+
+          rafId = window.requestAnimationFrame(tick);
+        }
+
+        function stopTracking() {
+          if (!rafId) {
+            return;
+          }
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+
+        function applyTracking() {
+          if (window.innerWidth > 600) {
+            startTracking();
+          } else {
+            stopTracking();
+          }
+          updateRailPosition();
+        }
+
+        updateRailPosition();
+        window.addEventListener("resize", applyTracking);
+        window.addEventListener("orientationchange", applyTracking);
+
+        if (vv) {
+          vv.addEventListener("scroll", updateRailPosition);
+          vv.addEventListener("resize", applyTracking);
+        }
+
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden) {
+            stopTracking();
+          } else {
+            applyTracking();
+          }
+        });
+
+        applyTracking();
+      }
+
+      function setupMobileMenu() {
+        var burger = document.querySelector(".header-burger-btn");
+        var menu = document.querySelector(".header-menu");
+        if (!burger || !menu) {
+          return;
+        }
+
+        var scrollLockY = 0;
+
+        function lockPageScroll() {
+          scrollLockY = window.scrollY || window.pageYOffset || 0;
+          document.body.style.position = "fixed";
+          document.body.style.top = "-" + scrollLockY + "px";
+          document.body.style.left = "0";
+          document.body.style.right = "0";
+          document.body.style.width = "100%";
+          document.body.style.overflow = "hidden";
+          document.documentElement.style.overflow = "hidden";
+        }
+
+        function unlockPageScroll() {
+          document.body.style.position = "";
+          document.body.style.top = "";
+          document.body.style.left = "";
+          document.body.style.right = "";
+          document.body.style.width = "";
+          document.body.style.overflow = "";
+          document.documentElement.style.overflow = "";
+          window.scrollTo(0, scrollLockY);
+        }
+
+        function closeMenu() {
+          document.body.classList.remove("header--menu-open");
+          document.documentElement.classList.remove("header--menu-open");
+          unlockPageScroll();
+          burger.setAttribute("aria-expanded", "false");
+          burger.classList.remove("burger--active");
+          burger.querySelector(".js-header-burger-open-title")?.removeAttribute("hidden");
+          burger.querySelector(".js-header-burger-close-title")?.setAttribute("hidden", "");
+        }
+
+        function toggleMenu() {
+          var isOpen = document.body.classList.toggle("header--menu-open");
+          document.documentElement.classList.toggle("header--menu-open", isOpen);
+          if (isOpen) {
+            lockPageScroll();
+          } else {
+            unlockPageScroll();
+          }
+          burger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          burger.classList.toggle("burger--active", isOpen);
+          if (isOpen) {
+            burger.querySelector(".js-header-burger-open-title")?.setAttribute("hidden", "");
+            burger.querySelector(".js-header-burger-close-title")?.removeAttribute("hidden");
+          } else {
+            burger.querySelector(".js-header-burger-open-title")?.removeAttribute("hidden");
+            burger.querySelector(".js-header-burger-close-title")?.setAttribute("hidden", "");
+          }
+        }
+
+        burger.addEventListener("click", function (event) {
+          event.preventDefault();
+          toggleMenu();
+        });
+
+        menu.addEventListener("click", function (event) {
+          if (event.target === menu || event.target.classList.contains("header-menu-bg")) {
+            closeMenu();
+          }
+        });
+
+        var menuLinks = menu.querySelectorAll("a");
+        menuLinks.forEach(function (link) {
+          link.addEventListener("click", closeMenu);
+        });
+      }
+
+      /* Phones show only the first four cards (see .project-grid.is-collapsed in site.css);
+         the button toggles the rest. Collapsing shortens the page above the button, so the
+         page scrolls by the same amount to keep the button where it was on screen. */
+      function setupProjectGridMore() {
+        var grid = document.querySelector(".project-grid");
+        var button = document.querySelector(".project-grid-more");
+        if (!grid || !button) {
+          return;
+        }
+        button.setAttribute("aria-expanded", "false");
+        button.addEventListener("click", function () {
+          var collapsing = !grid.classList.contains("is-collapsed");
+          var topBefore = button.getBoundingClientRect().top;
+          grid.classList.toggle("is-collapsed", collapsing);
+          button.textContent = collapsing ? "Show more" : "Show less";
+          button.setAttribute("aria-expanded", collapsing ? "false" : "true");
+          if (collapsing) {
+            window.scrollBy(0, button.getBoundingClientRect().top - topBefore);
+          }
+        });
+      }
+
+      window.addEventListener("resize", handleResize);
+      setupProjectGifs();
+      pinBurgerToViewport();
+      pinSideRailToViewport();
+      setupMobileMenu();
+      setupProjectGridMore();
+      trackOverscroll();
+      padIntroTop();
+      alignRailEmail();
+      syncMediaWidths();
+      syncTextWidth(document.getElementById("home-title"));
+      window.addEventListener("load", function () {
+        padIntroTop();
+        alignRailEmail();
+        syncMediaWidths();
+      });
+    })();
+  </script>
+  <script src="assets/js/brand-wordmark.js" defer></script>
+  <!-- Privacy-friendly analytics: no cookies, no device storage. https://www.goatcounter.com -->
+  <script data-goatcounter="https://milan.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

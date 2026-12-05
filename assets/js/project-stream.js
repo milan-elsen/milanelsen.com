@@ -570,7 +570,27 @@
   var phoneMq = window.matchMedia ? window.matchMedia("(max-width: 600px)") : { matches: false };
   var introCard = document.querySelector(".intro");
   var burgerEl = document.querySelector(".header-burger-btn");
-
+  // Phones: the stream is moved down with the scroll (see project-stream.css) by a
+  // scroll-driven animation over the page's scroll range; without that support it is
+  // moved here on scroll.
+  var scrollTimeline = !!(window.CSS && CSS.supports && CSS.supports("animation-timeline", "scroll()"));
+  function syncPin() {
+    var de = document.documentElement;
+    var max = Math.max(0, de.scrollHeight - de.clientHeight);
+    de.style.setProperty("--ps-max-scroll", max + "px");
+    if (!scrollTimeline && root) {
+      var shift = phone ? "translateY(" + Math.min(max, Math.max(0, window.scrollY)) + "px)" : "";
+      root.style.transform = shift;
+      var burgerBox = document.querySelector(".header-burger");
+      if (burgerBox) {
+        var menuOpen = document.body.classList.contains("header--menu-open");
+        burgerBox.style.transform = phone && !menuOpen ? shift : "";
+      }
+    }
+  }
+  window.addEventListener("scroll", function () { if (!scrollTimeline && phone) { syncPin(); } }, { passive: true });
+  window.addEventListener("load", function () { syncPin(); });
+  if (window.ResizeObserver) { new ResizeObserver(function () { syncPin(); }).observe(document.body); }
   // ---- DOM ----
   var root = document.createElement("div");
   root.className = "ps";
@@ -719,6 +739,7 @@
     placeSlots();
     measureFrame();
     if (!startPlaced) { flow = -FIELD_H / 2; startPlaced = true; }   // first project starts centred
+    syncPin();
   }
 
   function halfSpan() { return Math.min(R * Math.sin(ARC), X_MAX); }
@@ -880,6 +901,10 @@
     edgeTop.style.opacity = (cy < 0 ? e : 0).toFixed(3);
     edgeBot.style.opacity = (cy > 0 ? e : 0).toFixed(3);
 
+    // A sideways drag turns the ring; once let go it eases back to centre, so repeated drags
+    // (above all with a finger, whose drags are never perfectly vertical) don't add up into
+    // a lasting drift to one side.
+    if (!holding) { dragRot *= Math.exp(-dt * 1.5); }
     var rotGoal = cx * 0.55 + dragRot;
     rot += (rotGoal - rot) * Math.min(1, dt * 4);
     tilt += ((cy * -8) - tilt) * Math.min(1, dt * 4);

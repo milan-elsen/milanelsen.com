@@ -353,6 +353,61 @@ html.has-project-stream .home-page header.nav {
     height: calc(75vh + 2rem);
     height: calc(100svh - var(--ps-card-peek) + 2rem);
   }
+
+  /* Not pinned with position: sticky either: Safari also paints its flat colour behind the
+     status bar for a sticky layer at the top edge. Instead the stream is ordinary page
+     content at the top of the section, moved down with the scroll by a scroll-driven
+     animation (it runs with the scroll itself; the script moves it where that isn't
+     supported), so it stays in place on screen while the card scrolls over it.
+     --ps-max-scroll is set by the script. */
+  .ps.is-phone {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    will-change: transform;
+  }
+
+  /* The side rail's sticky holder is empty on phones; keep it out of the way too. */
+  html.has-project-stream--phone .home-page .side-rail-sticky {
+    position: static;
+  }
+}
+
+/* The menu button is pinned near the top edge too, which also makes Safari paint its status
+   bar flat; on phones it rides with the scroll the same way. While the menu is open the page
+   scroll is locked (the body is fixed), so then it is pinned again as before. */
+@media (max-width: 600px) {
+  html.has-project-stream--phone body.home-page > .header-burger {
+    position: absolute;
+    will-change: transform;
+  }
+
+  html.has-project-stream--phone body.home-page.header--menu-open > .header-burger {
+    position: fixed;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (max-width: 600px) {
+    .ps.is-phone,
+    html.has-project-stream--phone body.home-page > .header-burger {
+      animation: ps-follow-scroll linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    html.has-project-stream--phone body.home-page.header--menu-open > .header-burger {
+      animation: none;
+    }
+  }
+}
+
+@keyframes ps-follow-scroll {
+  from { transform: translateY(0); }
+  to { transform: translateY(var(--ps-max-scroll, 0px)); }
+}
+
+@media (max-width: 600px) {
 }
 
 @supports (height: 1svh) {
@@ -363,31 +418,29 @@ html.has-project-stream .home-page header.nav {
   }
 }
 
-/* iPhone: a soft blurred edge along the bottom of the screen, under Safari's toolbar and
-   around the home bar, so content scrolling there fades into a blur instead of meeting a
-   hard edge or a flat white band. Only where Apple's engine runs (the -webkit-touch-callout
-   check passes on iOS only, in every iOS browser and from the home screen); other phones
-   keep a plain bottom edge. Purely visual (no pointer events). */
-.ps-bottom-blur {
-  display: none;
-}
+/* Phones, iOS Safari: Safari paints a flat colour behind its toolbar and status bar
+   (instead of showing the page under them) when a fixed layer sits at the screen's edge.
+   The closed menu is such a layer (fixed, full screen, white, merely invisible), so while
+   closed it is collapsed to no height and not fixed; it opens fixed and full height at
+   once and returns only after its 400ms fade-out. */
+@media (max-width: 600px) {
+  body.home-page > .header-menu {
+    position: absolute;
+    bottom: auto;
+    height: 0;
+    overflow: hidden;
+    transition: visibility 400ms cubic-bezier(.4, 0, .2, 1), opacity 400ms cubic-bezier(.4, 0, .2, 1),
+      height 0s linear 400ms, position 0s linear 400ms;
+    transition-behavior: allow-discrete;
+  }
 
-@supports (-webkit-touch-callout: none) {
-  @media (max-width: 600px) {
-    html.has-project-stream--phone .ps-bottom-blur {
-      display: block;
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 6rem;
-      z-index: 30;
-      pointer-events: none;
-      background: linear-gradient(to top, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0));
-      -webkit-backdrop-filter: blur(6px);
-      backdrop-filter: blur(6px);
-      -webkit-mask-image: linear-gradient(to top, #000 35%, transparent);
-      mask-image: linear-gradient(to top, #000 35%, transparent);
-    }
+  body.home-page.header--menu-open > .header-menu {
+    position: fixed;
+    bottom: 0;
+    height: 100vh;
+    transition: visibility 400ms cubic-bezier(.4, 0, .2, 1), opacity 400ms cubic-bezier(.4, 0, .2, 1),
+      height 0s linear 0s, position 0s linear 0s;
+    transition-behavior: allow-discrete;
   }
 }
+
