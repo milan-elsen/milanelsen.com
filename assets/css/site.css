@@ -938,7 +938,7 @@ body.header--menu-open {
   text-align: center;
 }
 
-@media (min-width: 1025px) {
+@media (min-width: 601px) {
   .home-page .display-title {
     text-align: left;
     margin-left: 0;
@@ -1603,7 +1603,7 @@ body.header--menu-open {
 }
 
 
-@media (min-width: 1025px) {
+@media (min-width: 601px) {
   .home-page {
     --left-col: min(30vw, 360px);
     --col-gap: clamp(0.7rem, 1.8vw, 1.6rem);
@@ -2271,250 +2271,11 @@ body.header--menu-open {
   }
 }
 
+/* Tablets use the home page's desktop layout since Dec 2026 (its tablet-only layout was
+   removed); these general tablet rules from that block stay. */
 @media (min-width: 601px) and (max-width: 1024px) {
-  .home-page .footer--full {
-    display: none;
-  }
-
-  .home-page {
-    --left-col: min(36vw, 320px);
-    --col-gap: clamp(1.2rem, 3vw, 2.6rem);
-    --rail-col: 88px;
-    --rail-edge-inset: 1.2rem;
-  }
-
-  .home-page .side-rail {
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: var(--rail-col);
-    border-left: 0.6pt solid var(--ink);
-    display: block;
-    z-index: 36;
-    pointer-events: auto;
-    overflow: hidden;
-  }
-
-  .home-page .side-rail-inner {
-    position: fixed;
-    top: 50%;
-    right: calc(var(--rail-col) / 2);
-    transform: translate(50%, -50%) rotate(-90deg);
-    transform-origin: center;
-    width: calc(100vh - (2 * var(--rail-edge-inset)));
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: center;
-    pointer-events: none;
-    overflow: hidden;
-  }
-
-  .home-page .side-rail-note {
-    position: static;
-    transform: none;
-    margin: 0;
-    font-size: 0.92rem;
-    font-style: italic;
-    color: var(--ink-soft);
-    inline-size: clamp(22ch, 36vw, 38ch);
-    max-inline-size: calc(100% - 11rem);
-    line-height: 1.2;
-    white-space: normal;
-    text-wrap: balance;
-    text-align: left;
-    justify-self: start;
-    align-self: center;
-    pointer-events: auto;
-  }
-
-  .home-page .side-rail-email {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%) rotate(-90deg);
-    transform-origin: center;
-    text-decoration: none;
-    font-family: var(--display-font);
-    font-size: var(--rail-email-size);
-    font-weight: 900;
-    letter-spacing: 0.012em;
-    text-transform: none;
-    color: var(--ink);
-    text-align: center;
-    pointer-events: auto;
-  }
-
-  .home-page .side-rail a:not(.side-rail-email) {
-    text-decoration: none;
-    font-family: var(--display-font);
-    font-size: 1rem;
-    font-weight: 900;
-    letter-spacing: 0.012em;
-    text-transform: uppercase;
-    color: var(--ink);
-  }
-
-  .home-page .side-rail-links {
-    position: absolute;
-    top: auto;
-    bottom: var(--rail-edge-inset);
-    left: 50%;
-    display: grid;
-    grid-template-columns: 1fr;
-    width: max-content;
-    gap: 0;
-    justify-items: center;
-    align-items: start;
-    justify-content: center;
-    line-height: 1;
-    transform: translateX(-50%);
-    transform-origin: center;
-    margin-top: 0;
-    pointer-events: auto;
-  }
-
-  .home-page .side-rail-links a {
-    display: block;
-    inline-size: 8.8rem;
-    block-size: auto;
-    transform: none;
-    margin: 0;
-    padding: 0;
-    line-height: 1.02;
-    text-align: center;
-    white-space: nowrap;
-    overflow: hidden;
-  }
-
-  .home-page .side-rail-links a:nth-child(1) {
-    transform: scaleY(1);
-    transform-origin: center center;
-    margin-bottom: 0.5rem;
-  }
-
-  .home-page .side-rail-links a:nth-child(2) {
-    transform: scaleY(1);
-    transform-origin: center center;
-    margin-bottom: 0.5rem;
-  }
-
-  .home-page .side-rail-links a:nth-child(3) {
-    transform: scaleY(1);
-    transform-origin: center center;
-  }
-
-  .home-page #content.site {
-    width: calc(100% - var(--rail-col) - 2.5rem);
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    column-gap: var(--col-gap);
-    align-items: start;
-    justify-items: center;
-    padding-top: 4rem;
-    padding-right: 0;
-    margin-left: 1.25rem;
-    margin-right: calc(var(--rail-col) + 1.25rem);
-  }
-
-  .home-page .intro {
-    position: relative;
-    top: auto;
-    min-height: 0;
-    height: auto;
-    padding-top: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin: 0;
-    grid-column: 1;
-    width: 100%;
-    z-index: 35;
-    align-self: start;
-    text-align: center;
-    min-height: 0;
-    --portrait-w: 218px;
-    gap: 0;
-    margin-bottom: 5.4rem;
-  }
-
-  .home-page .display-title {
-    font-size: 2.6667rem;
-  }
-
-  .home-page .display-title {
-    margin-bottom: 0;
-    margin-top: var(--space-3);
-  }
-
-  .home-page .intro .intro-copy:first-of-type {
-    margin-top: 3mm;
-  }
-
-  .home-page .intro .intro-copy {
-    width: min(540px, 100%);
-    max-width: min(540px, 100%);
-    text-align: justify;
-    text-justify: inter-word;
-  }
-
-  .home-page .intro-bio {
-    display: grid;
-    justify-items: center;
-    min-height: 0;
-    height: auto;
-  }
-
-  .home-page .intro-portrait {
-    justify-self: center;
-    margin-left: auto;
-    margin-right: auto;
-    order: -1;
-    width: var(--portrait-size);
-  }
-
-  .home-page .display-title,
-  .home-page .intro .intro-copy,
-  .home-page .intro .intro-copy--small {
-    text-align: center;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .home-page .intro .intro-copy {
-    text-align: justify;
-    text-align-last: left;
-  }
-
-  .home-page .intro .intro-copy--small {
-    margin-top: 0;
-    padding-top: 0;
-    margin-bottom: 0;
-  }
-
-  .home-page .footer-notice {
-    margin-top: 2.4rem;
-    margin-bottom: 0;
-  }
-
-  .home-page #projects {
-    grid-column: 1;
-    padding-top: 0.8rem;
-  }
-
-  .intro,
   .story-grid {
     grid-template-columns: 1fr;
-  }
-
-  .home-page .intro-bio,
-  .home-page .intro-portrait {
-    grid-column: auto;
-    grid-row: auto;
-  }
-
-  .intro-portrait {
-    justify-self: start;
   }
 
   .meta-grid {
@@ -3927,7 +3688,7 @@ body.home-page.project-overlay-open > :not(.project-overlay-root) {
   }
 }
 
-@media (min-width: 1025px) {
+@media (min-width: 601px) {
   .home-page #content.site {
     grid-template-columns: var(--rail-col) var(--left-col) minmax(0, 1fr);
   }
@@ -3946,22 +3707,10 @@ body.home-page.project-overlay-open > :not(.project-overlay-root) {
   }
 }
 
-@media (min-width: 601px) and (max-width: 1024px) {
-  .home-page #content.site {
-    margin-left: calc(var(--rail-col) + 1.25rem);
-    margin-right: 1.25rem;
-  }
-
-  .home-page .nav-inner.site {
-    width: calc(100% - var(--rail-col) - 2.5rem);
-    margin-left: calc(var(--rail-col) + 1.25rem);
-    margin-right: 1.25rem;
-  }
-}
 
 /* Desktop bio: the same name-led teaser as on phones, in place of the name heading (which
    stays in the page for screen readers), set in the bio column's width. */
-@media (min-width: 1025px) {
+@media (min-width: 601px) {
   .home-page .intro .display-title {
     position: absolute;
     width: 1px;
@@ -4066,7 +3815,7 @@ body.home-page.project-overlay-open > :not(.project-overlay-root) {
    green with white type; the project section stays white out to the window's right edge
    and the page bottom (white box-shadow copies of the section, which, unlike a wider box,
    never make the page scroll). The side rail stays white. */
-@media (min-width: 1025px) {
+@media (min-width: 601px) {
   body.home-page.frame-inverted::before {
     background: var(--ink);
   }
@@ -4286,7 +4035,7 @@ body.home-page.project-overlay-open > :not(.project-overlay-root) {
 /* Sized by its own text, not by the row. A percentage height here refers back to the row
    this column helps to size, which Safari kept resolving larger on each layout (the page
    grew every time it was scrolled to the bottom), and more so with the margin above. */
-@media (min-width: 1025px) {
+@media (min-width: 601px) {
   .home-page .intro-bio {
     min-height: 0;
     height: auto;
@@ -4305,7 +4054,7 @@ body.home-page.project-overlay-open > :not(.project-overlay-root) {
    green border whose top edge sits on the line where the portrait and the turned
    milanelsen.com wordmark start (the portrait sits flush under it). The green footer band
    stays. Overrides the "frame-inverted" colours above. */
-@media (min-width: 1025px) {
+@media (min-width: 601px) {
   body.home-page.frame-inverted::before {
     background: #fff;
   }

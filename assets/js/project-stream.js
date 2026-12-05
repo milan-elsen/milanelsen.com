@@ -564,7 +564,7 @@
 
   var touchMq = window.matchMedia ? window.matchMedia("(hover: none), (pointer: coarse)") : { matches: false };
   var reduceMq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
-  var desktopMq = window.matchMedia ? window.matchMedia("(min-width: 1025px)") : { matches: true };
+  var desktopMq = window.matchMedia ? window.matchMedia("(min-width: 601px)") : { matches: true };
   // Phones: the stream fills the screen behind the bio card, which scrolls up over it with the
   // page. A finger drag on the stream moves the stream, not the page.
   var phoneMq = window.matchMedia ? window.matchMedia("(max-width: 600px)") : { matches: false };
@@ -621,7 +621,7 @@
   var dragging = false, lastX = 0, lastY = 0, downX = 0, downY = 0, moved = false;
   var frameBox = null;
   var hotTile = null, lastPX = -1, lastPY = -1;
-  var paused = false, rafId = 0, last = 0, lastScrollY = window.scrollY;
+  var paused = false, rafId = 0, last = 0;
   var startPlaced = false;
 
   function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
@@ -697,7 +697,7 @@
       document.documentElement.style.setProperty("--ps-row-top", rowTop + "px");
       section.style.marginTop = (-rowTop) + "px";
     }
-    if (desktopMq.matches && !touchMode) {
+    if (desktopMq.matches) {
       var top = section.getBoundingClientRect().top + window.scrollY;
       section.style.marginTop = (-top) + "px";
       // ...and reaches down to the green footer band, so at the end of the page the stream's
@@ -880,14 +880,6 @@
     last = now;
     var reduce = reduceMq.matches;
 
-    // Touch on tablets: the page scroll is the drag, so the stream follows the finger.
-    // (Phones scroll the page independently of the stream; the finger moves it directly.)
-    if (touchMode && !phone) {
-      var sy = window.scrollY;
-      flow += sy - lastScrollY;
-      lastScrollY = sy;
-    }
-
     holdAmt += ((holding ? 0 : 1) - holdAmt) * Math.min(1, dt * 5);
     hoverAmt += ((hotTile ? HOVER_SLOW : 1) - hoverAmt) * Math.min(1, dt * 4);
     var e = smoothstep(0.56, 1, Math.abs(cy));
@@ -981,7 +973,6 @@
   function start() {
     if (rafId || paused) { return; }
     last = performance.now();
-    lastScrollY = window.scrollY;
     rafId = window.requestAnimationFrame(tick);
     if (touchMode && !autoplayTimer) { autoplayTimer = window.setTimeout(autoplayStep, 1200); }
   }
@@ -1064,7 +1055,7 @@
   stage.addEventListener("touchstart", function (e) {
     fingerAt(e);
     var touch = e.touches && e.touches[0];
-    if (!phone || !touch) { return; }
+    if (!touchMode || !touch) { return; }
     touchX = touchDownX = touch.clientX; touchY = touchDownY = touch.clientY;
     touchT = performance.now(); fingerVel = 0;
     holding = true; moved = false; scrollVel = 0;
@@ -1072,7 +1063,7 @@
   stage.addEventListener("touchmove", function (e) {
     fingerAt(e);
     var touch = e.touches && e.touches[0];
-    if (!phone || !touch) { return; }
+    if (!touchMode || !touch) { return; }
     var now = performance.now(), dt = Math.max(1, now - touchT) / 1000;
     var dy = touch.clientY - touchY, dx = touch.clientX - touchX;
     flow -= dy * 1.2;
@@ -1083,7 +1074,7 @@
   }, { passive: true });
   function fingerUp() {
     lastPX = -1;
-    if (!phone) { return; }
+    if (!touchMode) { return; }
     holding = false;
     if (performance.now() - touchT < 120) { scrollVel = fingerVel * 0.35; }
     window.setTimeout(function () { moved = false; }, 0);   // after the click has fired

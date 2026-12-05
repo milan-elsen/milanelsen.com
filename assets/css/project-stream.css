@@ -40,9 +40,9 @@ html.has-project-stream .home-page header.nav {
   overflow: hidden;
 }
 
-/* Tablets and phones: the section fills its column (which otherwise centres it and would
-   shrink it to the width of its contents). */
-@media (max-width: 1024px) {
+/* Phones: the section fills its column (which otherwise centres it and would shrink it to
+   the width of its contents). */
+@media (max-width: 600px) {
   .home-page #projects.has-stream {
     width: 100%;
     justify-self: stretch;
@@ -59,13 +59,6 @@ html.has-project-stream .home-page header.nav {
   width: 100%;
 }
 
-/* Touch: the section is taller than the window, so scrolling the page past the pinned stream
-   is what moves it (the script turns the scroll into stream movement). */
-.home-page #projects.has-stream--touch {
-  height: 300vh;
-  height: 300svh;
-}
-
 .ps-stage {
   position: relative;
   width: 100%;
@@ -78,7 +71,8 @@ html.has-project-stream .home-page header.nav {
   -webkit-user-select: none;
   -webkit-touch-callout: none;
 }
-.ps.is-touch .ps-stage { touch-action: pan-y; }
+/* Touch: a finger on the stream scrubs it (see the script); the page scrolls elsewhere. */
+.ps.is-touch .ps-stage { touch-action: none; }
 .ps-stage.is-in-frame { cursor: grab; }
 .ps-stage.is-in-frame.is-held { cursor: grabbing; }
 
@@ -444,3 +438,21 @@ html.has-project-stream .home-page header.nav {
   }
 }
 
+
+/* The page opts into drawing under the iPhone's status bar and home bar (viewport-fit=cover
+   in index.html), so iOS Safari shows the page behind its status bar instead of a flat
+   white strip. The menu button is kept clear of the status bar, and in landscape the
+   content is kept clear of the notch side. */
+@media (max-width: 600px) {
+  html.has-project-stream--phone body.home-page > .header-burger {
+    top: calc(0.8rem + env(safe-area-inset-top, 0px));
+    right: calc(1.25rem + env(safe-area-inset-right, 0px));
+  }
+}
+
+@media (hover: none) and (pointer: coarse) and (orientation: landscape) {
+  body.home-page {
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+}
