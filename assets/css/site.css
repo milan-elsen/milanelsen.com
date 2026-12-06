@@ -775,6 +775,7 @@ body.header--menu-open {
 .intro-portrait {
   justify-self: end;
   width: min(100%, 350px);
+  height: auto;
   border: 0;
 }
 
@@ -4245,9 +4246,10 @@ body.home-page.project-overlay-open > :not(.project-overlay-root) {
   }
 }
 
+/* Desktop: the portrait is as wide as the bio text. */
 @media (min-width: 901px) {
   .home-page .intro .intro-portrait {
-    width: 144px;
-    justify-self: center;
+    width: var(--portrait-size);
+    justify-self: start;
   }
 }

@@ -73,7 +73,9 @@ html.has-project-stream .home-page header.nav {
 }
 /* Touch: a finger on the stream scrubs it (see the script); the page scrolls elsewhere. */
 .ps.is-touch .ps-stage { touch-action: none; }
-.ps-stage.is-in-frame { cursor: grab; }
+/* The regular arrow over the stream, the pointing hand over a project card, and the grabbing
+   hand only while the stream is being dragged. */
+.ps-stage.is-in-frame.is-over-tile { cursor: pointer; }
 .ps-stage.is-in-frame.is-held { cursor: grabbing; }
 
 .ps-spin {
@@ -96,6 +98,12 @@ html.has-project-stream .home-page header.nav {
   transition: opacity 300ms ease;
 }
 .ps-tile.is-hot { opacity: 1 !important; }
+/* Cards take no pointer themselves: only their hover zones do (picture, title letters and
+   subtitle text, see the script), so empty parts of a card neither hover nor open it. */
+.ps-tile { pointer-events: none; }
+.ps-hits { position: absolute; inset: 0; z-index: 3; }
+.ps-hit { position: absolute; pointer-events: auto; }
+.ps-hit-text { pointer-events: auto; }
 
 .ps-media {
   position: relative;
@@ -178,7 +186,9 @@ html.has-project-stream .home-page header.nav {
 .ps-meta .keep-case { text-transform: none; }
 
 /* Edge zones: the cursor here sets the stream's direction and speed. The glow sits outside
-   the stage's clipping and runs on to the window edge (see --ps-gap-* in the script). */
+   the stage's clipping and runs on to the window edge (see --ps-gap-* in the script).
+   The bottom glow is shown all the time and strengthens near the bottom edge; the top one
+   appears while the cursor is near the top edge. */
 .ps-edge {
   position: absolute;
   left: calc(-1 * var(--ps-gap-left, 0px));
@@ -186,11 +196,37 @@ html.has-project-stream .home-page header.nav {
   height: 22%;
   z-index: 4;
   pointer-events: none;
+}
+/* The top glow only shows near the top edge, and then matches the bottom glow at full
+   strength (its resting gradient plus the stronger one, mirrored). */
+.ps-edge--top {
+  top: 0;
+  height: 36%;
   opacity: 0;
   transition: opacity 200ms ease;
+  background: linear-gradient(to bottom, rgba(13, 91, 79, 0.1), rgba(13, 91, 79, 0) 61%);
 }
-.ps-edge--top { top: 0; background: linear-gradient(to bottom, rgba(13, 91, 79, 0.1), rgba(13, 91, 79, 0)); }
-.ps-edge--bottom { bottom: 0; background: linear-gradient(to top, rgba(13, 91, 79, 0.1), rgba(13, 91, 79, 0)); }
+.ps-edge--top::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(13, 91, 79, 0.16), rgba(13, 91, 79, 0.05) 50%, rgba(13, 91, 79, 0));
+}
+/* The bottom glow: always on at rest; near the bottom edge (--ps-boost from 0 to 1, set by
+   the script) a stronger, taller glow fades in over it. The box is taller than the resting
+   glow so the stronger one has room; the resting gradient fills its lower 22/36. */
+.ps-edge--bottom {
+  bottom: 0;
+  height: 36%;
+  background: linear-gradient(to top, rgba(13, 91, 79, 0.1), rgba(13, 91, 79, 0) 61%);
+}
+.ps-edge--bottom::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(13, 91, 79, 0.16), rgba(13, 91, 79, 0.05) 50%, rgba(13, 91, 79, 0));
+  opacity: var(--ps-boost, 0);
+}
 
 /* Bottom right: "Projects" on the title line, swapped for the hovered project's title and
    discipline. The project part always holds two lines, so "Projects" never moves.

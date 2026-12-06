@@ -205,7 +205,9 @@
   "meta": "Exhibition Design, Pavilion Concept",
   "frames": [
    "assets/img/unwinding/unwinding-09.jpg",
+   "assets/img/unwinding/unwinding-00.jpg",
    "assets/img/unwinding/unwinding-01.jpg",
+   "assets/img/unwinding/unwinding-10.jpg",
    "assets/img/unwinding/unwinding-02.jpg",
    "assets/img/unwinding/unwinding-07.jpg",
    "assets/img/unwinding/unwinding-08.jpg"
@@ -224,6 +226,16 @@
     0.0
    ],
    [
+    25.022,
+    -0.0,
+    49.955,
+    100.0,
+    0.0,
+    0.045,
+    0.0,
+    0.045
+   ],
+   [
     25.042,
     -0.0,
     49.916,
@@ -232,6 +244,18 @@
     0.006,
     0.0,
     0.006
+   ],
+   [
+    33.348,
+    -35.714,
+    33.304,
+    171.429,
+    6.289,
+    0.0,
+    6.289,
+    0.0,
+    0,
+    -90
    ],
    [
     25.042,
@@ -613,7 +637,7 @@
   var caption = root.querySelector(".ps-caption");
   var captionProject = root.querySelector(".ps-caption-project");
   var edgeTop = root.querySelector(".ps-edge--top");
-  var edgeBot = root.querySelector(".ps-edge--bottom");
+  var edgeBot = root.querySelector(".ps-edge--bottom");   // always on; strengthens near the edge
 
   var touchMode = false, phone = false;
   var touchY = 0, touchX = 0, touchT = 0, touchDownX = 0, touchDownY = 0, fingerVel = 0;
@@ -642,6 +666,94 @@
   // Same as the live cards: "macOS" and "iOS" keep their case in the capitalised meta line.
   function metaHtml(s) { return esc(s).replace(/\b(macOS|iOS)\b/g, '<span class="keep-case">$1</span>'); }
 
+  // ---- Hover zones ----
+  // A card only reacts where it shows something: over its picture, over the letters of its
+  // title (not the empty parts of the 2234x744 title artwork) and over the text of its
+  // subtitle. Each card carries invisible zones (in % of the card) and its subtitle text takes
+  // the pointer; the browser hit-tests them in 3D (see updateHot). All of it is worked out
+  // from a project's frames, places, title artwork and meta, so new projects need nothing.
+  function zoneHtml(z) {
+    return '<span class="ps-hit" style="left:' + z[0].toFixed(3) + "%;top:" + z[1].toFixed(3) +
+      "%;width:" + z[2].toFixed(3) + "%;height:" + z[3].toFixed(3) + '%"></span>';
+  }
+  // The picture: everything any of the frames shows (after its clip, mirroring and turn),
+  // within the card. Worked out in card pixels (2234x744), as a turn needs square units.
+  function pictureZone(p) {
+    if (!p.places || !p.places.length) { return [0, 0, 100, 100]; }
+    var CW = 2234, CH = 744, l = CW, t = CH, r = 0, b = 0;
+    p.places.forEach(function (pl) {
+      var c = pl.length > 4 ? [pl[4], pl[5], pl[6], pl[7]] : [0, 0, 0, 0];   // top right bottom left
+      if (pl[8] === 1) { c = [c[0], c[3], c[2], c[1]]; }                       // mirrored frame
+      var w = pl[2] * CW / 100, h = pl[3] * CH / 100;
+      var mx = pl[0] * CW / 100 + w / 2, my = pl[1] * CH / 100 + h / 2;
+      var x0 = -w / 2 + w * c[3] / 100, x1 = w / 2 - w * c[1] / 100;
+      var y0 = -h / 2 + h * c[0] / 100, y1 = h / 2 - h * c[2] / 100;
+      var a = (pl[9] || 0) * Math.PI / 180, co = Math.cos(a), si = Math.sin(a);
+      [[x0, y0], [x1, y0], [x0, y1], [x1, y1]].forEach(function (q) {
+        var px = mx + q[0] * co - q[1] * si, py = my + q[0] * si + q[1] * co;
+        l = Math.min(l, px); r = Math.max(r, px); t = Math.min(t, py); b = Math.max(b, py);
+      });
+    });
+    l = Math.max(0, l); t = Math.max(0, t); r = Math.min(CW, r); b = Math.min(CH, b);
+    return [l / CW * 100, t / CH * 100, (r - l) / CW * 100, (b - t) / CH * 100];
+  }
+  // The title: the artwork is drawn small once per title, and its letters are grouped into
+  // word-sized boxes (gaps between letters are bridged, gaps between words mostly not).
+  var titleZoneCache = {};
+  function addTitleZones(box, url) {
+    var c = titleZoneCache[url];
+    if (!c) {
+      c = titleZoneCache[url] = { boxes: [], zones: null };
+      var im = new Image();
+      im.onload = function () {
+        try { c.zones = titleZones(im); } catch (err) { c.zones = []; }
+        c.boxes.forEach(function (bx) { bx.insertAdjacentHTML("beforeend", c.zones.map(zoneHtml).join("")); });
+      };
+      im.src = url;
+    }
+    if (c.zones) { box.insertAdjacentHTML("beforeend", c.zones.map(zoneHtml).join("")); }
+    else { c.boxes.push(box); }
+  }
+  function titleZones(im) {
+    var w = 559, h = 186, GX = 5, GY = 3, PAD = 1;   // 1/4 of the card; bridges in px
+    var cv = document.createElement("canvas");
+    cv.width = w; cv.height = h;
+    var g = cv.getContext("2d");
+    g.drawImage(im, 0, 0, w, h);
+    var a = g.getImageData(0, 0, w, h).data;
+    var ink = new Uint8Array(w * h);
+    for (var i = 0; i < w * h; i++) { ink[i] = a[i * 4 + 3] > 40 ? 1 : 0; }
+    // Bridge small gaps: grow the letters sideways by GX and up/down by GY.
+    var grown = new Uint8Array(w * h), x, y, k;
+    for (y = 0; y < h; y++) {
+      for (x = 0; x < w; x++) {
+        if (!ink[y * w + x]) { continue; }
+        for (var yy = Math.max(0, y - GY); yy <= Math.min(h - 1, y + GY); yy++) {
+          for (var xx = Math.max(0, x - GX); xx <= Math.min(w - 1, x + GX); xx++) { grown[yy * w + xx] = 1; }
+        }
+      }
+    }
+    // Each connected group becomes one box, shrunk back to the letters it holds.
+    var seen = new Uint8Array(w * h), out = [], stack = [];
+    for (k = 0; k < w * h; k++) {
+      if (!grown[k] || seen[k]) { continue; }
+      var l = w, t = h, r = -1, b = -1;
+      seen[k] = 1; stack.push(k);
+      while (stack.length) {
+        var q = stack.pop(), qx = q % w, qy = (q - qx) / w;
+        if (ink[q]) { l = Math.min(l, qx); r = Math.max(r, qx); t = Math.min(t, qy); b = Math.max(b, qy); }
+        if (qx > 0 && grown[q - 1] && !seen[q - 1]) { seen[q - 1] = 1; stack.push(q - 1); }
+        if (qx < w - 1 && grown[q + 1] && !seen[q + 1]) { seen[q + 1] = 1; stack.push(q + 1); }
+        if (qy > 0 && grown[q - w] && !seen[q - w]) { seen[q - w] = 1; stack.push(q - w); }
+        if (qy < h - 1 && grown[q + w] && !seen[q + w]) { seen[q + w] = 1; stack.push(q + w); }
+      }
+      if (r < 0) { continue; }
+      l = Math.max(0, l - PAD); t = Math.max(0, t - PAD); r = Math.min(w - 1, r + PAD); b = Math.min(h - 1, b + PAD);
+      out.push([l / w * 100, t / h * 100, (r - l + 1) / w * 100, (b - t + 1) / h * 100]);
+    }
+    return out;
+  }
+
   // ---- Build tiles ----
   function build() {
     for (var k = 0; k < TILE_COUNT; k++) {
@@ -653,19 +765,25 @@
       var frames = p.frames.map(function (src, i) {
         // pl = [left, top, width, height] of the whole picture in % of the 2234x744 card, then
         // the clip to the centred 1115x744 picture box as [top, right, bottom, left] in % of the
-        // picture; a ninth value of 1 mirrors it. Image files are never altered.
+        // picture; a ninth value of 1 mirrors it and a tenth turns it by that many degrees (the
+        // box is then given unturned, the clip too). Image files are never altered.
         var pl = p.places && p.places[i];
         var extra = pl && pl.length > 4 ? ";clip-path:inset(" + pl[4] + "% " + pl[5] + "% " + pl[6] + "% " + pl[7] + "%)" : "";
-        if (pl && pl[8] === 1) { extra += ";transform:scaleX(-1)"; }
+        var turn = [];
+        if (pl && pl[8] === 1) { turn.push("scaleX(-1)"); }
+        if (pl && pl[9]) { turn.push("rotate(" + pl[9] + "deg)"); }
+        if (turn.length) { extra += ";transform:" + turn.join(" "); }
         var style = pl ? ' style="left:' + pl[0] + "%;top:" + pl[1] + "%;width:" + pl[2] + "%;height:" + pl[3] + "%" + extra + '"' : "";
         return "<img" + ' src="' + esc(src) + '" alt="" decoding="sync" draggable="false"' + style + ">";
       }).join("");
       var overlay = p.overlay ? '<img class="ps-title" src="' + esc(p.overlay) + '" alt="" draggable="false">' : "";
 
       el.innerHTML =
-        '<div class="ps-media"><div class="ps-frames">' + frames + "</div>" + overlay + "</div>" +
-        '<p class="ps-meta">' + metaHtml(p.meta) + "</p>";
+        '<div class="ps-media"><div class="ps-frames">' + frames + "</div>" + overlay +
+        '<div class="ps-hits">' + zoneHtml(pictureZone(p)) + "</div></div>" +
+        '<p class="ps-meta"><span class="ps-hit-text">' + metaHtml(p.meta) + "</span></p>";
       spin.appendChild(el);
+      if (p.overlay) { addTitleZones(el.querySelector(".ps-hits"), p.overlay); }
 
       var imgs = Array.prototype.slice.call(el.querySelectorAll(".ps-frames img"));
       // Decode every frame up front so a frame change never shows a gap.
@@ -673,6 +791,7 @@
 
       var tile = { el: el, imgs: imgs, p: p, card: entry.card, a: 0, y0: 0, idx: 0, acc: 0, op: -1,
                    intro: true, playing: false, stopReq: false, occ: 1, tgt: 1, want: 1 };
+      el._psTile = tile;
       tiles.push(tile);
       el.addEventListener("click", (function (t) {
         return function (e) {
@@ -834,16 +953,17 @@
   }
 
   // ---- Hover (mouse) and finger-down (touch) ----
+  // The browser finds the zone under the pointer (it hit-tests the 3D cards exactly); the
+  // frontmost zone of a visible card wins.
   function updateHot() {
     if (lastPX < 0) { if (hotTile) { releaseHot(); } return; }
-    var best = null;
-    for (var k = 0; k < tiles.length; k++) {
-      var t = tiles[k];
-      if (t.want < 0.3) { continue; }
-      var grow = t === hotTile ? 1.15 : 1;
-      if (Math.abs(lastPX - t.sx) < t.sw / 2 * grow && Math.abs(lastPY - t.sy) < t.sh / 2 * grow) {
-        if (!best || t.wz > best.wz) { best = t; }
-      }
+    var best = null, sr = stage.getBoundingClientRect();
+    var hits = document.elementsFromPoint(sr.left + lastPX, sr.top + lastPY);
+    for (var k = 0; k < hits.length; k++) {
+      var cl = hits[k].classList;
+      if (!cl.contains("ps-hit") && !cl.contains("ps-hit-text")) { continue; }
+      var card = hits[k].closest(".ps-tile"), t = card && card._psTile;
+      if (t && t.want >= 0.3) { best = t; break; }
     }
     if (best === hotTile) { return; }
     if (hotTile) { releaseHot(); }
@@ -853,12 +973,14 @@
       playTile(best);
       showCaption(best.p);
     }
+    refreshCursor();
   }
   function releaseHot() {
     stopTile(hotTile);
     hotTile.el.classList.remove("is-hot");
     hotTile = null;
     hideCaption();
+    refreshCursor();
   }
   function showCaption(p) {
     captionProject.innerHTML = esc(p.title) + "<em>" + esc(p.meta) + "</em>";
@@ -902,7 +1024,7 @@
     flow += scrollVel * dt;
     scrollVel *= Math.exp(-dt * 3);
     edgeTop.style.opacity = (cy < 0 ? e : 0).toFixed(3);
-    edgeBot.style.opacity = (cy > 0 ? e : 0).toFixed(3);
+    edgeBot.style.setProperty("--ps-boost", (cy > 0 ? e : 0).toFixed(3));
 
     // A sideways drag turns the ring; once let go it eases back to centre, so repeated drags
     // (above all with a finger, whose drags are never perfectly vertical) don't add up into
@@ -1007,6 +1129,11 @@
   function local(e) {
     var r = stage.getBoundingClientRect();
     return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+
+  // The pointing hand over a card, the regular arrow elsewhere.
+  function refreshCursor() {
+    stage.classList.toggle("is-over-tile", !!hotTile);
   }
 
   // A cursor that already rests over the stream when the page loads doesn't count: browsers
