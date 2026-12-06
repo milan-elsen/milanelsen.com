@@ -564,11 +564,14 @@
 
   var touchMq = window.matchMedia ? window.matchMedia("(hover: none), (pointer: coarse)") : { matches: false };
   var reduceMq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
-  var desktopMq = window.matchMedia ? window.matchMedia("(min-width: 601px)") : { matches: true };
+  var desktopMq = window.matchMedia ? window.matchMedia("(min-width: 901px)") : { matches: true };
   // Phones: the stream fills the screen behind the bio card, which scrolls up over it with the
   // page. A finger drag on the stream moves the stream, not the page.
-  var phoneMq = window.matchMedia ? window.matchMedia("(max-width: 600px)") : { matches: false };
+  var phoneMq = window.matchMedia ? window.matchMedia("(max-width: 900px)") : { matches: false };
   var introCard = document.querySelector(".intro");
+  // 800-900px: the card sits at the left (see project-stream.css), so the caption stays in
+  // the window's bottom right corner as on desktop instead of riding above the card.
+  var sideCardMq = window.matchMedia ? window.matchMedia("(min-width: 800px)") : { matches: false };
   var burgerEl = document.querySelector(".header-burger-btn");
   // Phones: the stream is moved down with the scroll (see project-stream.css) by a
   // scroll-driven animation over the page's scroll range; without that support it is
@@ -615,6 +618,11 @@
   var touchMode = false, phone = false;
   var touchY = 0, touchX = 0, touchT = 0, touchDownX = 0, touchDownY = 0, fingerVel = 0;
   var W = 0, H = 0, R = 400, FIELD_H = 1200, TILE_W = 300, X_MAX = 1e9;
+  // A narrow ring (tiles can't sit side by side, e.g. on phones) zigzags in two loose
+  // columns; every card then turns further towards its side, the outer ones most, so the
+  // stream doesn't look flat.
+  var narrowRing = false;
+  var NARROW_EXTRA_TURN = 22 * Math.PI / 180;
   var tiles = [];
   var flow = 0, vel = CENTER_DRIFT, speedMul = 1, holding = false, holdAmt = 1, hoverAmt = 1;
   var scrollVel = 0, rot = 0, dragRot = 0, tilt = 0, cx = 0, cy = 0;
@@ -723,7 +731,9 @@
 
     W = stage.clientWidth;
     H = stage.clientHeight;
-    TILE_W = clamp(winW * 0.2178, 238, 396);
+    // Never smaller than 311px (10% above their size at a 1300px window), so tiles stay
+    // readable on tablets and phones.
+    TILE_W = clamp(winW * 0.2178, 311, 396);
     root.style.setProperty("--ps-w", TILE_W + "px");
     // Desktop keeps the approved proportions (relative to the window); narrower screens size
     // the ring to the column so the tiles still zigzag apart.
@@ -734,7 +744,8 @@
     FIELD_H = Math.max(H * 1.8, 900, (TILE_COUNT / 2) * (cardH + 36) * 1.6);
     // If the ring is too narrow for two tiles side by side, space them out vertically instead.
     var needX = TILE_W * 0.88, needY = (cardH + 46) * 1.08;
-    if (2 * halfSpan() < needX) { FIELD_H = Math.max(FIELD_H, TILE_COUNT * needY * 1.05); }
+    narrowRing = 2 * halfSpan() < needX;
+    if (narrowRing) { FIELD_H = Math.max(FIELD_H, TILE_COUNT * needY * 1.05); }
     for (var k = 0; k < tiles.length; k++) { tiles[k].y0 = (k / tiles.length) * FIELD_H; }
     placeSlots();
     measureFrame();
@@ -918,6 +929,12 @@
       var faceYaw = Math.atan2(-wx, CAM_Z - wz);
       var dev = (((th - ang) - faceYaw + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI;
       var cardTurn = faceYaw + clamp(dev, -MAX_CARD_TURN, MAX_CARD_TURN) - th;
+      if (narrowRing) {
+        // Every card turns (towards its side of the zigzag), the outer ones most.
+        var side = t.a >= 0 ? 1 : -1;
+        var reach = X > 0 ? Math.min(1, Math.abs(uu) / X) : 0;
+        cardTurn -= side * (0.55 + 0.45 * reach) * NARROW_EXTRA_TURN;
+      }
       t.el.style.transform =
         "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px," + z.toFixed(1) + "px) " +
         "rotateY(" + cardTurn.toFixed(4) + "rad) translate(-50%, -50%)";
@@ -954,7 +971,7 @@
     // Keep the caption in the visible part of the stage (its bottom can be below the window
     // while the page is scrolled to the top).
     var stageBottom = stage.getBoundingClientRect().bottom;
-    if (phone && introCard) {
+    if (phone && introCard && !sideCardMq.matches) {
       // Phones: the caption rides just above the card's top as the card scrolls up, until it
       // reaches the menu button; there it stays, and the card scrolls on over it.
       var cr = caption.getBoundingClientRect();
@@ -963,9 +980,14 @@
       var minBottom = (burgerEl ? burgerEl.getBoundingClientRect().bottom : 48) + 10 + cr.height;
       want = Math.max(want, minBottom);
       caption.style.marginBottom = Math.max(0, curMargin + (cr.bottom - want)).toFixed(0) + "px";
+      // Right-aligned with the card, which is centred and at most 360px wide on wider screens.
+      var curRight = parseFloat(caption.style.marginRight) || 0;
+      var cardRight = introCard.getBoundingClientRect().right - 16;
+      caption.style.marginRight = Math.max(0, curRight + (cr.right - cardRight)).toFixed(0) + "px";
     } else {
       var below = Math.max(0, stageBottom - window.innerHeight);
       caption.style.marginBottom = below.toFixed(0) + "px";
+      caption.style.marginRight = "";
     }
     rafId = window.requestAnimationFrame(tick);
   }

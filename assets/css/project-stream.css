@@ -42,7 +42,7 @@ html.has-project-stream .home-page header.nav {
 
 /* Phones: the section fills its column (which otherwise centres it and would shrink it to
    the width of its contents). */
-@media (max-width: 600px) {
+@media (max-width: 900px) {
   .home-page #projects.has-stream {
     width: 100%;
     justify-self: stretch;
@@ -127,7 +127,9 @@ html.has-project-stream .home-page header.nav {
   isolation: isolate;
 }
 
-/* Pictures are greyscale at rest and turn to colour on hover. */
+/* Pictures are greyscale at rest and turn to colour on hover. The greyscale is lifted a
+   little (brighter, softer contrast, close to the black-and-white frames used before), so
+   the green titles read well over darker pictures. */
 .ps-frames img {
   position: absolute;
   left: 0;
@@ -139,11 +141,16 @@ html.has-project-stream .home-page header.nav {
   opacity: 0;
   pointer-events: none;
   mix-blend-mode: multiply;
-  filter: grayscale(1);
+  filter: grayscale(1) brightness(1.18) contrast(0.82);
   transition: filter 700ms ease, opacity 0s;
 }
 .ps-frames img:first-child { opacity: 1; }
-.ps-tile.is-hot .ps-frames img { filter: grayscale(0); }
+/* Two busy, darker pictures under long titles get lifted further at rest. */
+.ps-frames img[src$="unwinding-09.jpg"],
+.ps-frames img[src$="happy-new-music-visuals-01.jpg"] {
+  filter: grayscale(1) brightness(1.45) contrast(0.65);
+}
+.ps-tile.is-hot .ps-frames img { filter: grayscale(0) brightness(1) contrast(1); }
 
 /* Full-card title artwork (2234x744): never cropped. On hover it goes behind the picture. */
 .ps-title {
@@ -251,12 +258,12 @@ html.has-project-stream .home-page header.nav {
   .ps-frames img { transition: none; }
 }
 
-/* Phones (≤600px): the stream fills the screen and stays pinned behind the bio, which is one
+/* Phones and small tablets (≤900px): the stream fills the screen and stays pinned behind the bio, which is one
    card (portrait, name teaser and bio) scrolling up over it with the page, its top peeking in
    at the bottom of the first screen. The page scroll doesn't move the stream; a finger on the
    stream does (see the script). The stream and the card share one grid cell, so the stream's
    section is as tall as the card's run and stays pinned for all of it. */
-@media (max-width: 600px) {
+@media (max-width: 900px) {
   /* The card peeks in over the bottom quarter of the first screen (its teaser and the top
      of the portrait), so it reads as something to scroll up. */
   html.has-project-stream--phone {
@@ -307,6 +314,10 @@ html.has-project-stream .home-page header.nav {
     align-items: stretch;
     box-sizing: border-box;
     margin: calc(75vh - var(--ps-row-top, 0px)) 0 0;
+    /* At most 360px wide, centred where the screen is wider. */
+    width: 100%;
+    max-width: 360px;
+    justify-self: center;
     padding: 1.5rem 0 2.4rem;
     background: #fff;
     border: 1px solid var(--ink);
@@ -339,13 +350,13 @@ html.has-project-stream .home-page header.nav {
     touch-action: none;
   }
 
-  /* The pinned stream ends a little below the card's peeking top instead of at the screen's
-     bottom edge. iOS Safari paints a flat colour over the toolbar area where a pinned
-     (sticky/fixed) layer reaches the bottom edge; ending above it lets the card show
-     through, blurred, under the toolbar. The card covers everything below anyway. */
-  .ps.is-phone {
-    height: calc(75vh + 2rem);
-    height: calc(100svh - var(--ps-card-peek) + 2rem);
+  /* The stream fills the whole screen, so its bottom edge glow runs down to the screen's
+     bottom beside the card. It is ordinary page content here (see below), so Safari still
+     shows it under its toolbar. The section clips it vertically, so at the end of the page
+     it never reaches past the card and makes the page longer. */
+  .home-page #projects.has-stream.has-stream--phone {
+    overflow-x: visible;
+    overflow-y: clip;
   }
 
   /* Not pinned with position: sticky either: Safari also paints its flat colour behind the
@@ -362,16 +373,48 @@ html.has-project-stream .home-page header.nav {
     will-change: transform;
   }
 
-  /* The side rail's sticky holder is empty on phones; keep it out of the way too. */
+}
+
+/* The side rail's sticky holder is empty on phones (no rail there); keep it out of the way. */
+@media (max-width: 600px) {
   html.has-project-stream--phone .home-page .side-rail-sticky {
     position: static;
+  }
+}
+
+/* 800-900px: the card sits on the left, where the bio box is in the desktop layout (right
+   against the side rail), still peeking up from the bottom. */
+@media (min-width: 800px) and (max-width: 900px) {
+  html.has-project-stream--phone .home-page .intro {
+    justify-self: start;
+    margin-left: -0.7rem;
+  }
+}
+
+/* 601-900px: the card layout with the desktop's side rail on the left; the content sits to
+   its right (the rail runs the full page height, as there is no green band here). */
+@media (min-width: 601px) and (max-width: 900px) {
+  html.has-project-stream--phone .home-page {
+    --band-h: 0px;
+  }
+
+  /* The rail carries the links here, so no menu button. */
+  .home-page .header-burger,
+  .home-page .header-menu {
+    display: none;
+  }
+
+  html.has-project-stream--phone .home-page #content.site {
+    margin-left: calc(var(--rail-col, 88px) + 0.7rem);
+    margin-right: 0.7rem;
+    width: auto;
   }
 }
 
 /* The menu button is pinned near the top edge too, which also makes Safari paint its status
    bar flat; on phones it rides with the scroll the same way. While the menu is open the page
    scroll is locked (the body is fixed), so then it is pinned again as before. */
-@media (max-width: 600px) {
+@media (max-width: 900px) {
   html.has-project-stream--phone body.home-page > .header-burger {
     position: absolute;
     will-change: transform;
@@ -383,7 +426,7 @@ html.has-project-stream .home-page header.nav {
 }
 
 @supports (animation-timeline: scroll()) {
-  @media (max-width: 600px) {
+  @media (max-width: 900px) {
     .ps.is-phone,
     html.has-project-stream--phone body.home-page > .header-burger {
       animation: ps-follow-scroll linear both;
@@ -401,11 +444,11 @@ html.has-project-stream .home-page header.nav {
   to { transform: translateY(var(--ps-max-scroll, 0px)); }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 900px) {
 }
 
 @supports (height: 1svh) {
-  @media (max-width: 600px) {
+  @media (max-width: 900px) {
     html.has-project-stream--phone .home-page .intro {
       margin-top: calc(100svh - var(--ps-card-peek) - var(--ps-row-top, 0px));
     }
@@ -417,7 +460,7 @@ html.has-project-stream .home-page header.nav {
    The closed menu is such a layer (fixed, full screen, white, merely invisible), so while
    closed it is collapsed to no height and not fixed; it opens fixed and full height at
    once and returns only after its 400ms fade-out. */
-@media (max-width: 600px) {
+@media (max-width: 900px) {
   body.home-page > .header-menu {
     position: absolute;
     bottom: auto;
@@ -443,7 +486,7 @@ html.has-project-stream .home-page header.nav {
    in index.html), so iOS Safari shows the page behind its status bar instead of a flat
    white strip. The menu button is kept clear of the status bar, and in landscape the
    content is kept clear of the notch side. */
-@media (max-width: 600px) {
+@media (max-width: 900px) {
   html.has-project-stream--phone body.home-page > .header-burger {
     top: calc(0.8rem + env(safe-area-inset-top, 0px));
     right: calc(1.25rem + env(safe-area-inset-right, 0px));

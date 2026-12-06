@@ -4,7 +4,7 @@
   <div class="project-overlay-shell">
     <section class="project-overlay-row project-overlay-row--top" aria-label="Overlay navigation">
       <article class="project-overlay-panel">
-        <p class="project-overlay-panel-label">Time</p>
+        <p class="project-overlay-panel-label">Duration</p>
         <p class="project-overlay-panel-value" data-overlay-time>—</p>
       </article>
       <article class="project-overlay-panel">
@@ -16,7 +16,7 @@
         <p class="project-overlay-panel-value" data-overlay-result>—</p>
       </article>
       <article class="project-overlay-panel project-overlay-panel--close">
-        <p class="project-overlay-panel-label">Team</p>
+        <p class="project-overlay-panel-label">With</p>
         <p class="project-overlay-panel-value" data-overlay-team>—</p>
       </article>
     </section>

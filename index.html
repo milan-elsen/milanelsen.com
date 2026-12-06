@@ -360,7 +360,7 @@
           return;
         }
 
-        if (window.innerWidth < 601) {
+        if (window.innerWidth < 901) {
           email.style.top = "";
           return;
         }
@@ -388,7 +388,7 @@
         if (!intro || !portrait) {
           return;
         }
-        if (window.innerWidth < 601) {
+        if (window.innerWidth < 901) {
           intro.style.paddingTop = "";
           return;
         }
@@ -408,7 +408,7 @@
         if (!intro || !footer) {
           return;
         }
-        if (window.innerWidth < 601) {
+        if (window.innerWidth < 901) {
           intro.style.removeProperty("--intro-tail");
           return;
         }
@@ -784,23 +784,6 @@
         applyTracking();
       }
 
-      // What Safari's overscroll bounce needs (see site.css): where the project section
-      // starts, and which end of the page it would show.
-      function trackOverscroll() {
-        var root = document.documentElement;
-        function update() {
-          root.classList.toggle("is-past-middle", window.scrollY > (root.scrollHeight - window.innerHeight) / 2);
-        }
-        function measure() {
-          var projects = document.getElementById("projects");
-          root.style.setProperty("--projects-left", projects.getBoundingClientRect().left + "px");
-          update();
-        }
-        window.addEventListener("scroll", update, { passive: true });
-        window.addEventListener("resize", measure);
-        measure();
-      }
-
       function pinSideRailToViewport() {
         var rail = document.querySelector(".side-rail");
         if (!rail) {
@@ -975,7 +958,6 @@
       pinSideRailToViewport();
       setupMobileMenu();
       setupProjectGridMore();
-      trackOverscroll();
       padIntroTop();
       alignRailEmail();
       syncMediaWidths();

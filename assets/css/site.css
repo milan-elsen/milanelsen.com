@@ -235,8 +235,13 @@ html.socials-page {
 /* On phones iOS Safari colours its status bar and toolbar from the page background, so
    the green accent behind the page (seen in the overscroll bounce) is desktop-only. */
 @media (max-width: 600px) {
-  html.home-page,
   html.socials-page {
+    background: #fff;
+  }
+}
+
+@media (max-width: 900px) {
+  html.home-page {
     background: #fff;
   }
 }
@@ -451,13 +456,15 @@ video {
 }
 
 @media (min-width: 601px) {
-  .home-page .header-burger,
-  .project-page .header-burger {
+  .project-page .header-burger,
+  .project-page .header-menu {
     display: none;
   }
+}
 
-  .home-page .header-menu,
-  .project-page .header-menu {
+@media (min-width: 601px) {
+  .home-page .header-burger,
+  .home-page .header-menu {
     display: none;
   }
 }
@@ -938,7 +945,7 @@ body.header--menu-open {
   text-align: center;
 }
 
-@media (min-width: 601px) {
+@media (min-width: 901px) {
   .home-page .display-title {
     text-align: left;
     margin-left: 0;
@@ -1247,10 +1254,6 @@ body.header--menu-open {
   .project-page .side-rail-links a:nth-child(3) {
     transform: scaleY(1);
     transform-origin: center center;
-  }
-
-  .home-page .footer-notice--desktop {
-    display: none;
   }
 }
 
@@ -1603,13 +1606,7 @@ body.header--menu-open {
 }
 
 
-@media (min-width: 601px) {
-  .home-page {
-    --left-col: min(30vw, 360px);
-    --col-gap: clamp(0.7rem, 1.8vw, 1.6rem);
-    --rail-col: 88px;
-    --rail-edge-inset: 1.2rem;
-  }
+@media (min-width: 901px) {
 
   .home-page #content.site {
     width: min(calc(100% - 2.5rem), 1500px);
@@ -1629,6 +1626,150 @@ body.header--menu-open {
   .home-page #projects {
     margin-left: 0;
     margin-right: 0;
+  }
+
+  .home-page .footer--full {
+    display: none;
+  }
+
+  .home-page .intro {
+    position: sticky;
+    top: 7.9rem;
+    min-height: 0;
+    padding-top: 0;
+    grid-template-columns: 1fr;
+    align-items: start;
+    margin: 0;
+    grid-column: 1;
+    width: var(--left-col);
+    z-index: 35;
+    align-self: start;
+  }
+
+  .home-page .intro-bio,
+  .home-page .intro-portrait {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .home-page .intro {
+    /* At most 300px, and never more than 30px in from the box's sides (border included). */
+    --portrait-w: min(300px, calc(100% - 58px));
+    row-gap: 0;
+  }
+
+  .home-page .intro-portrait {
+    width: var(--portrait-size);
+    margin-top: 0;
+    /* Gaps are swapped by visible glyph edges, not boxes; the name/subhead are
+       JS-scaled to the portrait width, so the side-bearing offset scales with it. */
+    margin-bottom: calc(1.1rem + var(--portrait-w) * 0.01813);
+    order: -1;
+  }
+
+  .home-page .intro-subhead {
+    margin-top: calc(1.8rem + var(--space-4) - var(--portrait-w) * 0.01813);
+  }
+
+  .home-page .intro::before {
+    top: 50%;
+    left: 50%;
+  }
+
+  /* Side by side with the bio, the project column gets a vertical divider too, in the same
+     line as the one above the project list, meeting it in a corner. */
+  .home-page #projects {
+    width: auto;
+    margin-left: clamp(0.8rem, 2vw, 2rem);
+    margin-right: clamp(0.8rem, 2vw, 2rem);
+    max-width: none;
+    padding-top: 0;
+    border-left: 1px solid var(--rule-hard);
+    position: relative;
+  }
+
+  /* "Projects" sits a line above the cards, centred over them, out of the flow so the
+     cards start level with the portrait. */
+  .home-page #projects > .section-head {
+    position: absolute;
+    bottom: calc(100% + 1.7rem);
+    left: 0;
+    right: 0;
+    padding: 0 0 0.45rem;
+    justify-content: center;
+  }
+
+  .home-page #projects > .section-head p {
+    width: auto;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .home-page #projects > .project-grid {
+    margin-top: 0;
+  }
+
+  /* The vertical divider runs down to the bottom of the page, drawn as a line on the
+     section instead of a border. It gets there with copies of itself as box shadows
+     (each shifted less than the line is long, so they join up): shadows never count
+     towards the page's size, so the page doesn't get longer. */
+  .home-page #projects {
+    border-top: 0;
+    border-left: 0;
+  }
+
+  .home-page #projects::before {
+    /* --rule-hard as it lands on the white page, solid so overlapping shadow copies
+       don't draw darker. */
+    --rule-solid: #73a099;
+    content: "";
+    position: absolute;
+    left: 0;
+    background: var(--rule-solid);
+    pointer-events: none;
+  }
+
+  .home-page #projects::before {
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    box-shadow:
+      0 400px 0 var(--rule-solid),
+      0 800px 0 var(--rule-solid);
+  }
+
+  .home-page #projects {
+    grid-column: 2;
+  }
+
+  .home-page .section-head,
+  .home-page .project-grid {
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  /* The cards sit in a narrower column, centred, with white space either side (at least
+     2rem); the divider and the "Projects" line above keep the full width. */
+  .home-page .project-grid {
+    width: min(691px, calc(100% - 4rem));
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .home-page .project-card,
+  .home-page .project-card:nth-child(3n) {
+    --gif-h: clamp(128px, 17.6vw, 256px);
+  }
+}
+
+/* The side rail also shows on small tablets and wide phones (601px and up). */
+@media (min-width: 601px) {
+  .home-page {
+    --left-col: min(30vw, 360px);
+    --col-gap: clamp(0.7rem, 1.8vw, 1.6rem);
+    --rail-col: 88px;
+    --rail-edge-inset: 1.2rem;
   }
 
   .home-page .side-rail {
@@ -1751,139 +1892,6 @@ body.header--menu-open {
   .home-page .side-rail-links a:nth-child(3) {
     transform: scaleY(1);
     transform-origin: center center;
-  }
-
-  .home-page .footer--full {
-    display: none;
-  }
-
-  .home-page .intro {
-    position: sticky;
-    top: 7.9rem;
-    min-height: 0;
-    padding-top: 0;
-    grid-template-columns: 1fr;
-    align-items: start;
-    margin: 0;
-    grid-column: 1;
-    width: var(--left-col);
-    z-index: 35;
-    align-self: start;
-  }
-
-  .home-page .intro-bio,
-  .home-page .intro-portrait {
-    grid-column: auto;
-    grid-row: auto;
-  }
-
-  .home-page .intro {
-    --portrait-w: min(300px, calc(30vw - 3.5rem));
-    row-gap: 0;
-  }
-
-  .home-page .intro-portrait {
-    width: var(--portrait-size);
-    margin-top: 0;
-    /* Gaps are swapped by visible glyph edges, not boxes; the name/subhead are
-       JS-scaled to the portrait width, so the side-bearing offset scales with it. */
-    margin-bottom: calc(1.1rem + var(--portrait-w) * 0.01813);
-    order: -1;
-  }
-
-  .home-page .intro-subhead {
-    margin-top: calc(1.8rem + var(--space-4) - var(--portrait-w) * 0.01813);
-  }
-
-  .home-page .intro::before {
-    top: 50%;
-    left: 50%;
-  }
-
-  /* Side by side with the bio, the project column gets a vertical divider too, in the same
-     line as the one above the project list, meeting it in a corner. */
-  .home-page #projects {
-    width: auto;
-    margin-left: clamp(0.8rem, 2vw, 2rem);
-    margin-right: clamp(0.8rem, 2vw, 2rem);
-    max-width: none;
-    padding-top: 0;
-    border-left: 1px solid var(--rule-hard);
-    position: relative;
-  }
-
-  /* "Projects" sits a line above the cards, centred over them, out of the flow so the
-     cards start level with the portrait. */
-  .home-page #projects > .section-head {
-    position: absolute;
-    bottom: calc(100% + 1.7rem);
-    left: 0;
-    right: 0;
-    padding: 0 0 0.45rem;
-    justify-content: center;
-  }
-
-  .home-page #projects > .section-head p {
-    width: auto;
-    text-align: center;
-    white-space: nowrap;
-  }
-
-  .home-page #projects > .project-grid {
-    margin-top: 0;
-  }
-
-  /* The vertical divider runs down to the bottom of the page, drawn as a line on the
-     section instead of a border. It gets there with copies of itself as box shadows
-     (each shifted less than the line is long, so they join up): shadows never count
-     towards the page's size, so the page doesn't get longer. */
-  .home-page #projects {
-    border-top: 0;
-    border-left: 0;
-  }
-
-  .home-page #projects::before {
-    /* --rule-hard as it lands on the white page, solid so overlapping shadow copies
-       don't draw darker. */
-    --rule-solid: #73a099;
-    content: "";
-    position: absolute;
-    left: 0;
-    background: var(--rule-solid);
-    pointer-events: none;
-  }
-
-  .home-page #projects::before {
-    top: 0;
-    bottom: 0;
-    width: 1px;
-    box-shadow:
-      0 400px 0 var(--rule-solid),
-      0 800px 0 var(--rule-solid);
-  }
-
-  .home-page #projects {
-    grid-column: 2;
-  }
-
-  .home-page .section-head,
-  .home-page .project-grid {
-    max-width: none;
-    margin-left: 0;
-    margin-right: 0;
-  }
-
-  /* The cards sit in a narrower column, centred, with white space either side (at least
-     2rem); the divider and the "Projects" line above keep the full width. */
-  .home-page .project-grid {
-    width: min(691px, calc(100% - 4rem));
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .home-page .project-card,
-  .home-page .project-card:nth-child(3n) {
-    --gif-h: clamp(128px, 17.6vw, 256px);
   }
 }
 
@@ -2299,6 +2307,33 @@ body.header--menu-open {
     padding-right: 0;
   }
 
+  .nav-panel {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100svh;
+  }
+
+  .header-burger {
+    display: block;
+  }
+
+  .site {
+    width: min(calc(100% - 1.4rem), var(--max));
+  }
+
+  .project-card,
+  .project-card:nth-child(3n) {
+    grid-column: span 1;
+  }
+
+  .project-card:nth-child(odd),
+  .project-card:nth-child(even) {
+    transform: rotate(0deg);
+  }
+}
+
+@media (max-width: 900px) {
   .home-page .display-title {
     font-size: 1.75rem;
     margin-bottom: 0;
@@ -2428,9 +2463,6 @@ body.header--menu-open {
     height: auto;
   }
 
-  .home-page .side-rail {
-    display: none;
-  }
 
   .home-page .footer--full {
     display: none;
@@ -2448,13 +2480,6 @@ body.header--menu-open {
     margin-right: auto;
   }
 
-  .nav-panel {
-    position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100svh;
-  }
-
   .home-page .nav.reveal {
     animation: none !important;
     transform: none !important;
@@ -2466,28 +2491,14 @@ body.header--menu-open {
     transform: none !important;
   }
 
-  .header-burger {
-    display: block;
-  }
-
-  .site {
-    width: min(calc(100% - 1.4rem), var(--max));
-  }
-
-  .project-card,
-  .project-card:nth-child(3n) {
-    grid-column: span 1;
-  }
-
-  .project-card:nth-child(odd),
-  .project-card:nth-child(even) {
-    transform: rotate(0deg);
-  }
-
   body.home-page::after {
     font-size: clamp(2.5rem, 18vw, 5rem);
     top: 50%;
     left: 50%;
+  }
+
+    .home-page .header-burger {
+    display: block;
   }
 }
 
@@ -2501,7 +2512,7 @@ body.header--menu-open {
   display: none;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 900px) {
   /* Everything but the project list sits further in from the screen edges: about 11.5% of
      the width on each side, like a printed page. --phone-inset is the extra on top of the
      column's own 0.7rem gutters, which the project list keeps. */
@@ -2509,6 +2520,9 @@ body.header--menu-open {
     display: flex;
     flex-direction: column;
     --phone-inset: calc(11.5vw - 0.7rem);
+    /* Up to 900px the bio card is at most 360px wide: the text sits at most 30px in from
+       the card's border (29px plus the 1px border), as on desktop. */
+    --phone-inset: min(calc(11.5vw - 0.7rem), 29px);
   }
 
   .home-page .intro,
@@ -3673,6 +3687,7 @@ body.home-page.project-overlay-open > :not(.project-overlay-root) {
    this block restores the right-hand sidebar. The rail and its rotated email/links mirror
    to the left edge, the grid reserves the rail's column first (rail, bio, projects), and
    the header wordmark moves in so the rail doesn't cover it. Phones have no rail. */
+/* The side rail also shows on small tablets and wide phones (601px and up). */
 @media (min-width: 601px) {
   .home-page .side-rail {
     left: 0;
@@ -3688,7 +3703,7 @@ body.home-page.project-overlay-open > :not(.project-overlay-root) {
   }
 }
 
-@media (min-width: 601px) {
+@media (min-width: 901px) {
   .home-page #content.site {
     grid-template-columns: var(--rail-col) var(--left-col) minmax(0, 1fr);
   }
@@ -3710,7 +3725,7 @@ body.home-page.project-overlay-open > :not(.project-overlay-root) {
 
 /* Desktop bio: the same name-led teaser as on phones, in place of the name heading (which
    stays in the page for screen readers), set in the bio column's width. */
-@media (min-width: 601px) {
+@media (min-width: 901px) {
   .home-page .intro .display-title {
     position: absolute;
     width: 1px;
@@ -3815,7 +3830,7 @@ body.home-page.project-overlay-open > :not(.project-overlay-root) {
    green with white type; the project section stays white out to the window's right edge
    and the page bottom (white box-shadow copies of the section, which, unlike a wider box,
    never make the page scroll). The side rail stays white. */
-@media (min-width: 601px) {
+@media (min-width: 901px) {
   body.home-page.frame-inverted::before {
     background: var(--ink);
   }
@@ -3930,6 +3945,15 @@ body.home-page.project-overlay-open > :not(.project-overlay-root) {
     text-underline-offset: 0.12em;
   }
 
+  .frame-inverted.home-page #projects::before {
+    box-shadow: 0 160px 0 var(--rule-solid), 0 -400px 0 var(--rule-solid);
+  }
+
+}
+
+/* The side rail also shows on small tablets and wide phones (601px and up). */
+@media (min-width: 601px) {
+
   /* The side rail is part of the page here, from the top down to the green band, and its
      contents stay pinned to the window (sticky) until the band arrives; then the browser
      scrolls the rail up with the page at exactly the page's speed. The !important beat
@@ -3940,62 +3964,6 @@ body.home-page.project-overlay-open > :not(.project-overlay-root) {
     bottom: var(--band-h);
     height: auto !important;
     overflow: clip;
-  }
-
-  .frame-inverted.home-page #projects {
-    background: #fff;
-    /* Down only 160px: enough to bridge the ~100px to the green band and end hidden
-       under it, so the white doesn't show below the page in Safari's overscroll. The
-       copies 400px up carry the white to the top of the window. */
-    box-shadow:
-      0 -400px 0 #fff, 400px -400px 0 #fff, 800px -400px 0 #fff, 1200px -400px 0 #fff, 1600px -400px 0 #fff,
-      400px 0 0 #fff, 800px 0 0 #fff, 1200px 0 0 #fff, 1600px 0 0 #fff,
-      0 160px 0 #fff, 400px 160px 0 #fff, 800px 160px 0 #fff, 1200px 160px 0 #fff, 1600px 160px 0 #fff;
-  }
-
-  .frame-inverted.home-page #projects::before {
-    box-shadow: 0 160px 0 var(--rule-solid), 0 -400px 0 var(--rule-solid);
-  }
-
-  /* Safari's overscroll: white over the rail and the project section takes both a white
-     copy of the page above its top and a fixed layer behind the page; neither shows
-     alone. The project section's copies are its box shadows above; this is the rail's,
-     hanging off the same section because the rail and header clip their overflow. The
-     box itself is transparent and sits under the rail. --projects-left is set in
-     index.html. */
-  .frame-inverted.home-page #projects::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: calc(-1 * var(--projects-left, 0px));
-    width: var(--rail-col);
-    height: 400px;
-    box-shadow: 0 -400px 0 #fff;
-    pointer-events: none;
-  }
-
-  /* Towards the page end the footer band runs full width, so the fixed layer is hidden
-     (see "is-past-middle"). */
-  body.home-page.frame-inverted::after {
-    content: "";
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: linear-gradient(
-      to right,
-      #fff var(--rail-col),
-      var(--ink) var(--rail-col),
-      var(--ink) var(--projects-left, 100%),
-      #fff var(--projects-left, 100%)
-    );
-    z-index: -1;
-    pointer-events: none;
-  }
-
-  html.is-past-middle body.home-page.frame-inverted::after {
-    display: none;
   }
 }
 
@@ -4026,7 +3994,7 @@ body.home-page.project-overlay-open > :not(.project-overlay-root) {
 
 /* The bio follows the name directly: a gap above it, and on phones the divider it opens
    with, the same as above the project list. */
-@media (min-width: 601px) {
+@media (min-width: 901px) {
   .home-page .intro-bio {
     margin-top: var(--space-3);
   }
@@ -4035,14 +4003,14 @@ body.home-page.project-overlay-open > :not(.project-overlay-root) {
 /* Sized by its own text, not by the row. A percentage height here refers back to the row
    this column helps to size, which Safari kept resolving larger on each layout (the page
    grew every time it was scrolled to the bottom), and more so with the margin above. */
-@media (min-width: 601px) {
+@media (min-width: 901px) {
   .home-page .intro-bio {
     min-height: 0;
     height: auto;
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 900px) {
   .home-page .intro-bio {
     margin-top: 2.4rem;
     padding-top: 2.4rem;
@@ -4054,14 +4022,11 @@ body.home-page.project-overlay-open > :not(.project-overlay-root) {
    green border whose top edge sits on the line where the portrait and the turned
    milanelsen.com wordmark start (the portrait sits flush under it). The green footer band
    stays. Overrides the "frame-inverted" colours above. */
-@media (min-width: 601px) {
+@media (min-width: 901px) {
   body.home-page.frame-inverted::before {
     background: #fff;
   }
 
-  body.home-page.frame-inverted::after {
-    background: #fff;
-  }
 
   .frame-inverted.home-page .nav .brand,
   .frame-inverted.home-page .intro,
@@ -4099,12 +4064,6 @@ body.home-page.project-overlay-open > :not(.project-overlay-root) {
     pointer-events: none;
   }
 
-  /* The box draws its own edges: no full-height lines along the side rail or the project
-     column above and below it. */
-  .frame-inverted.home-page .side-rail {
-    border-right: 0;
-  }
-
   .frame-inverted.home-page #projects::before {
     display: none;
   }
@@ -4122,13 +4081,23 @@ body.home-page.project-overlay-open > :not(.project-overlay-root) {
   }
 }
 
+/* The side rail also shows on small tablets and wide phones (601px and up). */
+@media (min-width: 601px) {
+
+  /* The box draws its own edges: no full-height lines along the side rail or the project
+     column above and below it. */
+  .frame-inverted.home-page .side-rail {
+    border-right: 0;
+  }
+}
+
 /* Phones: the bio card ends with the email, Socials and the © line (index.html). Hidden
    elsewhere. */
 .home-page .intro-card-foot {
   display: none;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 900px) {
   /* "Open for select collaboration.", the email and Socials sit the same distance apart
      (about 24px between the letters and the button's outline, allowing for each line's own
      leading); the © line sits three times that below Socials. */
@@ -4191,11 +4160,87 @@ body.home-page.project-overlay-open > :not(.project-overlay-root) {
   position: absolute;
   height: auto;
   object-fit: fill;
-  filter: grayscale(1);
+  filter: grayscale(1) brightness(1.18) contrast(0.82);
   transition: filter 700ms ease;
+}
+
+.home-page .project-gif-frames img[src$="unwinding-09.jpg"],
+.home-page .project-gif-frames img[src$="happy-new-music-visuals-01.jpg"] {
+  filter: grayscale(1) brightness(1.45) contrast(0.65);
 }
 
 .home-page .project-media:hover .project-gif-frames img,
 .home-page .project-media:focus-visible .project-gif-frames img {
-  filter: grayscale(0);
+  filter: grayscale(0) brightness(1) contrast(1);
+}
+
+/* Phones: no side rail (the menu button takes its place). */
+@media (max-width: 600px) {
+  .home-page .side-rail {
+    display: none;
+  }
+}
+
+/* Desktop: the bold teaser comes first in the bio box, the portrait under it (as on phones). */
+@media (min-width: 901px) {
+  .home-page .intro .intro-name {
+    grid-row: 1;
+  }
+
+  .home-page .intro .intro-portrait {
+    grid-row: 2;
+    margin-top: 1.44rem;
+    margin-bottom: 0;
+  }
+}
+
+/* Desktop: the bio box is at most 360px wide, like the phone card. The box reaches past its
+   grid column on both sides (the negative margins above), so the column is sized to leave
+   360px for the box: 360px less those overhangs, or less where the window is narrow. */
+@media (min-width: 901px) and (max-width: 1540px) {
+  .frame-inverted.home-page {
+    --left-col: min(30vw, calc(360px - 2 * var(--col-gap) - max(1.25rem, (100vw - 1500px) / 2) - clamp(0.8rem, 2vw, 2rem)));
+  }
+}
+
+@media (min-width: 1541px) {
+  .frame-inverted.home-page {
+    --left-col: calc(360px - 2 * var(--col-gap) - 1.25rem - clamp(0.8rem, 2vw, 2rem));
+  }
+}
+
+/* From 1200px the bio box moves in from the side rail so that it is centred about a quarter
+   of the way across the window: --box-shift widens its grid column and takes the same
+   amount off its left overhang, so the box keeps its 360px and the stream starts right
+   after it. */
+@media (min-width: 1200px) and (max-width: 1540px) {
+  .frame-inverted.home-page {
+    --box-shift: max(0px, 25vw - 180px - var(--rail-col, 88px));
+    --left-col: calc(360px - 2 * var(--col-gap) - max(1.25rem, (100vw - 1500px) / 2) - clamp(0.8rem, 2vw, 2rem) + var(--box-shift));
+  }
+
+  .frame-inverted.home-page .intro {
+    margin-left: calc(var(--box-shift) - (var(--col-gap) + max(1.25rem, (100vw - 1500px) / 2)));
+  }
+}
+
+@media (min-width: 1541px) {
+  .frame-inverted.home-page {
+    --box-shift: max(0px, 25vw - 180px - var(--rail-col, 88px));
+    --left-col: calc(360px - 2 * var(--col-gap) - 1.25rem - clamp(0.8rem, 2vw, 2rem) + var(--box-shift));
+  }
+
+  .frame-inverted.home-page .intro {
+    margin-left: calc(var(--box-shift) - (var(--col-gap) + 1.25rem));
+  }
+}
+
+/* Desktop: the name block and the bio column already have the portrait's width; what sits
+   in them fills that width (the portrait width is relative to its container, so it mustn't
+   be applied a second time inside them). */
+@media (min-width: 901px) {
+  .home-page .intro .intro-name > *,
+  .home-page .intro .intro-bio > * {
+    --portrait-size: 100%;
+  }
 }
