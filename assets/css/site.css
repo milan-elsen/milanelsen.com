@@ -4244,3 +4244,10 @@ body.home-page.project-overlay-open > :not(.project-overlay-root) {
     --portrait-size: 100%;
   }
 }
+
+@media (min-width: 901px) {
+  .home-page .intro .intro-portrait {
+    width: 144px;
+    justify-self: center;
+  }
+}
